@@ -1,0 +1,14 @@
+.build/
+*.jks
+*.keystore
+*.apk
+*.idsig
+type_chance_backup.html
+signing/
+
+
+.gradle/
+build/
+local.properties
+google-services.json
+*client_secret*.json

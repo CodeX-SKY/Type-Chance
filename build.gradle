@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' version '8.9.2' }
+
+android {
+    namespace 'uz.codexsky.typechance'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'uz.codexsky.typechance'
+        minSdk 26
+        targetSdk 35
+        versionCode 4
+        versionName '1.2.1-beta.3'
+    }
+    sourceSets {
+        main {
+            manifest.srcFile 'android/AndroidManifest.xml'
+            java.srcDirs = ['android']
+            res.srcDirs = ['android/res']
+            assets.srcDirs = ['.build/assets']
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation 'com.google.android.gms:play-services-auth:21.4.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}

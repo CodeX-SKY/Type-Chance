@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="52" height="52" role="img" aria-label="Type: 机会">
+<rect width="96" height="96" rx="29" fill="#0B514D"/>
+<path fill="#137065" d="M0 44V29Q0 0 29 0H67Q96 0 96 29V44Q48 10 0 44Z"/>
+<path fill="#FFE4A9" d="M49 13C27 16 26 48 49 50C58 51 66 45 68 36C51 47 35 26 49 13Z"/>
+<path fill="#FFCF72" d="M61 13Q62 23 71 24Q62 25 61 35Q60 25 51 24Q60 23 61 13Z"/>
+<path fill="#FCF8E9" d="M16 43Q30 45 45 59V75Q32 61 16 60ZM80 43Q66 45 51 59V75Q64 61 80 60Z"/>
+<path fill="#70D5B6" d="M12 65Q31 65 44 81Q27 72 12 73ZM84 65Q65 65 52 81Q69 72 84 73Z"/>
+</svg>

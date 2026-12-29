@@ -63,4 +63,3 @@ O‘zbekiston, UTC+5. Standart shahar Toshkent. GPS tugmasi bir martalik so‘ro
 - node test.cjs va node beta-test.cjs uchun Chrome va npm install --prefix .build playwright-core kerak. Android ko‘prigi brauzer testida taqlid qilinadi. Haqiqiy qurilmada joylashuv, fayl tanlash, qayta ochish, parol va yangilashni alohida sinang.
 - signing ichidagi type.jks va password.txt maxfiy. Ularni GitHub yoki tarqatiladigan arxivga qo‘shmang. Alohida himoyalangan zaxira saqlang. Kalit yo‘qolsa avvalgi o‘rnatma ustiga yangilab bo‘lmaydi.
 - GitHub Releases tayyor bo‘lgach src/app.js dagi repo qiymatiga CodeX-SKY profilidagi ombor nomini kiriting. Hozir u bo‘sh. Har nashrda manifest versionCode ni oshiring, versionName, interfeys matni va build.ps1 dagi fayl nomini moslang. Shu imzo bilan yig‘ing. APK’ni qo‘lda tarqating. Ilova tanlangan APK paketini, imzosini va versiya kodini solishtiradi. O‘rnatish Android Fayllar ilovasidan bajariladi.
-

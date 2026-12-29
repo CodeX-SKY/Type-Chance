@@ -1,0 +1,586 @@
+@font-face {
+  font-family: Manrope;
+  src: url(data:font/woff2;base64,FONT_manrope) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Naskh;
+  src: url(data:font/woff2;base64,FONT_naskh) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --bg: #f1f4f7;
+  --ink: #18283d;
+  --dim: #5d6d81;
+  --line: #e9edf2;
+  --green: #086856;
+  --soft: #d7f3e9;
+  --gold: #9d5616;
+}
+:root.dark {
+  --bg: #000;
+  --paper: #11171f;
+  --dock: #18212eed;
+  --ink: #f3f6fa;
+  --dim: #adbbcb;
+  --line: #25303c;
+  --green: #74e4c5;
+  --soft: #163e38;
+  --gold: #ffca80;
+}
+body {
+  font-family: Manrope, system-ui, sans-serif;
+  font-weight: 550;
+  letter-spacing: -0.017em;
+}
+.roomy :is(p, article, label, textarea) {
+  line-height: 1.92;
+}
+h1,
+h2,
+h3,
+strong,
+b {
+  font-weight: 780;
+}
+h1 {
+  font-size: 1.66rem;
+  line-height: 1.22;
+}
+header small {
+  font-weight: 600;
+}
+header {
+  padding-bottom: 17px;
+}
+section {
+  box-shadow:
+    0 2px 4px #142d4204,
+    0 12px 35px #142d4206;
+  border: 1px solid #8897ab15;
+}
+button,
+a,
+select {
+  min-height: 48px;
+  font-weight: 710;
+}
+.avatar {
+  background: linear-gradient(150deg, #1b756a, #112943);
+  width: 49px;
+  height: 49px;
+  box-shadow: 0 5px 18px #0a534222;
+}
+.avatar:after {
+  font-size: 15px;
+  line-height: 21px;
+}
+.hero {
+  padding: 21px 22px;
+  color: white;
+  background: #152d46;
+  border-radius: 28px;
+  box-shadow: 0 12px 25px -10px #0d284666;
+}
+.hero::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #102942 0%, #102942db 21%, #10294200 70%);
+  content: "";
+  z-index: -1;
+}
+.hero > svg {
+  right: 0;
+  width: 100%;
+}
+.hero span {
+  border: 1px solid #ffffff33;
+  background: #ffffff14;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  font-size: 0.81rem;
+  backdrop-filter: blur(14px);
+}
+.hero span svg {
+  width: 16px;
+  height: 16px;
+}
+.hero h3 {
+  font-size: 1.08rem;
+  color: #ffdea5;
+}
+.hero strong {
+  font-size: 3.38rem;
+  letter-spacing: -0.065em;
+  margin: 2px 0 10px;
+}
+.hero small {
+  font-size: 0.83rem;
+  text-shadow: 0 1px 4px #112943;
+}
+.hero small:last-child {
+  opacity: 0.8;
+}
+nav {
+  gap: 1px;
+  padding: 6px;
+  width: min(95%, 540px);
+  border: 1px solid #8897ab30;
+  box-shadow: 0 8px 45px #0f24352b;
+}
+nav button {
+  font-size: clamp(10px, 0.69rem, 13px);
+  font-weight: 750;
+  min-height: 60px;
+  letter-spacing: -0.02em;
+}
+nav button.active {
+  background: #116a5e;
+  color: #fff;
+}
+nav button.active svg {
+  animation: lift 0.35s ease-out;
+}
+@keyframes lift {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+nav button svg.lucide {
+  width: 22px;
+  height: 22px;
+}
+.score {
+  float: right;
+  background: var(--soft);
+  color: var(--green);
+  border-radius: 30px;
+  padding: 4px 12px;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+.prayer {
+  min-height: 73px;
+}
+.status {
+  gap: 5px;
+}
+.status button {
+  min-height: 48px;
+  min-width: 49px;
+  padding: 7px clamp(6px, 2.25vw, 13px);
+  font-size: clamp(13px, 0.86rem, 16px);
+  border-radius: 14px;
+  color: var(--dim);
+}
+.status button:first-child:not(.active) {
+  color: var(--green);
+  background: var(--soft);
+}
+.status button:nth-child(2):not(.active) {
+  color: var(--gold);
+  background: #efab451c;
+}
+.status button.active {
+  color: white;
+}
+.debtHead,
+.run {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #102942, #135859);
+  color: white;
+  padding: 23px;
+  border-radius: 25px;
+}
+.debtHead:before,
+.run:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-radial-gradient(
+    circle at 100% 95%,
+    transparent 0 12px,
+    #fce8b822 13px 14px
+  );
+  mask-image: linear-gradient(to right, transparent 30%, #000);
+}
+.debtHead strong {
+  display: block;
+  font-size: 2.55rem;
+  letter-spacing: -0.045em;
+}
+.debtHead small,
+.run p {
+  color: #c6e5df;
+}
+.debtHead span:last-child {
+  color: #ffdea5;
+  font-size: 0.88rem;
+}
+.debt {
+  min-height: 81px;
+}
+.debt button {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  color: var(--green);
+  background: var(--soft);
+}
+.debt button:first-child {
+  background: #106e60;
+  color: white;
+}
+.debt button svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 2.25;
+}
+.debt .num {
+  width: clamp(64px, 19vw, 88px);
+  height: 54px;
+  font-size: 1.14rem;
+  padding: 4px;
+  font-weight: 800;
+  appearance: textfield;
+}
+.num::-webkit-inner-spin-button {
+  display: none;
+}
+:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.group button {
+  font-size: 0.84rem;
+  min-height: 41px;
+  padding-inline: 4px;
+}
+.link {
+  padding: 0;
+  min-height: 44px;
+  color: var(--green);
+  font-size: 0.83rem;
+  background: none;
+  gap: 2px;
+}
+.link svg {
+  width: 16px;
+}
+#chart .between {
+  margin-bottom: 6px;
+}
+.weekNav,
+.chartTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0 14px;
+  font-size: 0.875rem;
+}
+.weekNav button {
+  width: 46px;
+}
+.chartTop {
+  margin: 16px 0 10px;
+}
+.chartTop strong {
+  font-size: 1.92rem;
+  letter-spacing: -0.05em;
+  margin-right: 4px;
+}
+.plot {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.plot button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: none;
+  padding: 8px 0 6px;
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+.plot .focusDay {
+  background: var(--soft);
+  color: var(--green);
+}
+.plot span {
+  font-size: 0.69rem;
+  color: var(--dim);
+}
+.plot i {
+  display: flex;
+  align-items: end;
+  background: var(--bg);
+  height: 90px;
+  width: 46%;
+  max-width: 29px;
+  border-radius: 12px;
+  margin: 4px 0;
+}
+.plot u {
+  display: block;
+  background: linear-gradient(#4ebfa0, #168774);
+  border-radius: 12px;
+  width: 100%;
+}
+.plot .focusDay u {
+  background: linear-gradient(#13977d, #06564c);
+}
+.plot .focusDay i {
+  background: #4da6942e;
+}
+.plot strong {
+  font-size: 0.76rem;
+  letter-spacing: -0.04em;
+}
+.hint {
+  margin: 13px 0 0;
+  font-size: 0.78rem;
+}
+.summaryTiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 18px 0;
+}
+.summaryTiles div {
+  padding: 14px;
+  background: var(--bg);
+  border-radius: 16px;
+}
+.summaryTiles strong {
+  display: block;
+  font-size: 1.38rem;
+}
+#summary input {
+  min-width: 0;
+  max-width: 100%;
+  appearance: none;
+}
+#summary summary {
+  min-height: 44px;
+}
+#arabic {
+  font-family: Naskh, serif;
+  font-size: 2rem;
+  color: var(--green);
+  margin: 8px 0 0;
+}
+#tasbeh {
+  scroll-margin-top: 10px;
+}
+#bead {
+  width: min(246px, 92%);
+  height: auto;
+  aspect-ratio: 1;
+  box-shadow:
+    0 14px 32px -8px #0c433b55,
+    inset 0 3px 9px #ffffff47;
+  background: radial-gradient(circle at 38% 26%, #167f71, #122c43 78%);
+  margin: 20px auto;
+}
+#bead b {
+  font-size: clamp(28px, 9vw, 46px);
+  letter-spacing: -0.05em;
+}
+#bead:active {
+  transform: scale(0.966);
+}
+@media (max-width: 365px) {
+  .hero {
+    padding: 17px;
+  }
+  .status button {
+    min-width: 46px;
+    padding: 5px;
+    font-size: 13px;
+  }
+  .debt button {
+    width: 48px;
+    height: 50px;
+  }
+  .debt .flex {
+    gap: 4px;
+  }
+  .prayer b,
+  .debt b {
+    font-size: 15px;
+  }
+  .group button {
+    font-size: 13px;
+  }
+  h2 {
+    font-size: 1.13rem;
+  }
+}
+@media (max-width: 395px) {
+  body.large .debt,
+  body.large .prayer {
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  body.large .status,
+  body.large .debt .flex {
+    width: 100%;
+  }
+  body.large .status button,
+  body.large .debt button {
+    flex: 1;
+    font-size: 16px;
+  }
+  body.large .prayer > div:first-child {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  body.large .prayer br {
+    display: none;
+  }
+  body.large .group button {
+    font-size: 14px;
+  }
+}
+.debt button svg {
+  color: inherit;
+}
+main {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+}
+.hero > svg {
+  z-index: -2;
+}
+.hero::before {
+  background: linear-gradient(90deg, #102942f0, #10294286 34%, transparent 70%);
+}
+.run div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.run svg {
+  color: #ffdeaa;
+}
+.run p {
+  margin: 6px 0 0;
+}
+.weekNav b {
+  text-align: center;
+}
+#summary {
+  scroll-margin-top: 14px;
+}
+.plot strong {
+  font-size: clamp(10px, 0.76rem, 13px);
+  max-width: 100%;
+}
+#chart .trend {
+  background: var(--bg);
+  font-size: 0.82rem;
+  border-radius: 15px;
+  padding: 12px 14px;
+  margin: 14px 0 0;
+  color: var(--ink);
+}
+#chart .trend b {
+  color: var(--green);
+}
+#chart .trend span {
+  display: block;
+  color: var(--dim);
+  font-size: 0.76rem;
+  margin-top: 3px;
+}
+#chart .trend small {
+  color: var(--green);
+}
+#chart .plot button:focus-visible {
+  outline-offset: -2px;
+}
+#summary input[type="date"] {
+  height: 48px;
+}
+#summary .summaryTiles strong {
+  overflow-wrap: anywhere;
+}
+#summary .summaryTiles small {
+  font-weight: 650;
+}
+#summary .summaryTiles div {
+  min-width: 0;
+}
+body.large .score {
+  font-size: 14px;
+}
+@media (max-width: 360px) {
+  body.large .score {
+    padding: 4px 6px;
+  }
+  body.large h2 {
+    font-size: 1rem;
+  }
+}
+@media (min-width: 396px) {
+  body.large .status button {
+    padding-inline: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plot u {
+    animation: rise 0.36s ease-out;
+    transform-origin: bottom;
+  }
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0.2);
+  }
+}
+.brandline {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.brandline svg {
+  flex: none;
+  filter: drop-shadow(0 5px 6px #082c3020);
+}
+.brandline h1 {
+  font-size: clamp(20px, 1.4rem, 28px);
+  letter-spacing: -0.045em;
+}
+.brandline small {
+  font-size: clamp(12px, 0.84rem, 16px);
+}
+header .avatar {
+  background: var(--paper);
+  color: var(--green);
+  border: 1px solid var(--line);
+  flex: none;
+}
+header .avatar:after {
+  background: var(--green);
+  color: var(--paper);
+}
+@media (max-width: 365px) {
+  .brandline {
+    gap: 9px;
+  }
+  .brandline svg {
+    width: 44px;
+  }
+  .brandline h1 {
+    font-size: 20px;
+  }
+  .brandline small {
+    font-size: 13px;
+  }
+}
