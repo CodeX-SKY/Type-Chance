@@ -8,7 +8,7 @@
 
 - Paket: `uz.codexsky.typechance`, Android 8+, `versionCode 4`.
 - Beta APK lokal yig‘ilgan, ammo ommaviy GitHub Release hali chiqarilmagan. Haqiqiy qurilmada Google kirish, Drive sinxronlash va tiklashni yakuniy tekshirish kerak.
-- OAuth hozir Google Cloud’da **Testing** holatida. Kod har bir Google hisobini qo‘llaydi, lekin ommaviy kirish uchun consent ekranini **Production** holatiga o‘tkazish kerak. Drive `drive.appdata` scope uchun Google tekshiruvi talab qilinishi mumkin.
+- Google OAuth **Production** holatida va kod har bir Google hisobini qo‘llaydi. GitHub Pages sayti Search Console’da tasdiqlangan. Google branding verifikatsiyasi hali tugamagan; Google sayt egaligi tasdiqlangach 24 soat kutib qayta tekshirishni ko‘rsatdi. Haqiqiy hisob bilan Drive kirish va tiklashni alohida sinash kerak.
 - `docs/` ichidagi GitHub Pages sahifalari o‘zbek, rus va ingliz tillarini brauzer tiliga qarab tanlaydi; foydalanuvchi tilni qo‘lda o‘zgartira oladi.
 
 ## Manba va yig‘ish
