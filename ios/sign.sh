@@ -16,6 +16,9 @@ BUNDLE=${BUNDLE:-uz.codexsky.deeds}
 [[ -z "$REPORT" || "$REPORT" =~ ^https://[a-zA-Z0-9.-]+/reports$ ]]
 [[ -z "$FIREBASE" || "$FIREBASE" =~ ^[a-zA-Z0-9_-]{12,}$ ]]
 [[ -z "$REPORT" && -z "$FIREBASE" || -n "$REPORT" && -n "$FIREBASE" ]]
+if ! command -v 7zz >/dev/null && ! command -v 7z >/dev/null; then
+  brew install sevenzip
+fi
 zipper=$(command -v 7zz || command -v 7z)
 tmp=$(mktemp -d "$RUNNER_TEMP/deeds.XXXXXXXX")
 chain="$tmp/ci.keychain-db"

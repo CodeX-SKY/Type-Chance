@@ -47,7 +47,7 @@ final class DeedsTests: XCTestCase {
             if (try? await web.evaluateJavaScript("document.querySelectorAll('#nav button').length") as? Int) == 5 { break }
             try await Task.sleep(nanoseconds: 150_000_000)
         }
-        let value = try await web.callAsyncJavaScript("""
+        let script = """
             if (!native.ios || !crypto.subtle || !crypto.randomUUID) return "environment";
             if (document.querySelectorAll('#nav button').length !== 5) return "navigation";
             const data = JSON.stringify([{text:'Sinov',date:date(-10),cat:'Duo'}]);
@@ -61,7 +61,16 @@ final class DeedsTests: XCTestCase {
             const bytes=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,enc.encode(data));
             const result=await crypto.subtle.decrypt({name:"AES-GCM",iv},k,bytes);
             return new TextDecoder().decode(result) === data ? "ok" : "backup";
-            """, arguments: [:], in: nil, in: .page)
-        XCTAssertEqual(value as? String, "ok")
+            """
+        // The completion-based WebKit overload returns Void. Check the resolved JS value.
+        let value: String = try await withCheckedThrowingContinuation { continuation in
+            web.callAsyncJavaScript(script, arguments: [:], in: nil, in: .page) { result in
+                switch result {
+                case .success(let answer): continuation.resume(returning: String(describing: answer))
+                case .failure(let error): continuation.resume(throwing: error)
+                }
+            }
+        }
+        XCTAssertEqual(value, "ok")
     }
 }

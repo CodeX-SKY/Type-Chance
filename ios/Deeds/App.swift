@@ -19,14 +19,17 @@ import UserNotifications
         config.delegateClass = Scene.self
         return config
     }
-    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         completionHandler([.banner,.sound])
     }
-    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
                                 withCompletionHandler completionHandler: @escaping () -> Void) {
-        if response.notification.request.identifier == "weekly" { screen?.openWeekly() }
-        completionHandler()
+        let weekly = response.notification.request.identifier == "weekly"
+        Task { @MainActor in
+            if weekly { screen?.openWeekly() }
+            completionHandler()
+        }
     }
 }
 
@@ -60,7 +63,7 @@ import UserNotifications
 }
 
 @MainActor final class JournalController: UIViewController, WKUIDelegate, WKNavigationDelegate,
-    WKScriptMessageHandlerWithReply, CLLocationManagerDelegate, UIDocumentPickerDelegate {
+    WKScriptMessageHandlerWithReply, @preconcurrency CLLocationManagerDelegate, UIDocumentPickerDelegate {
     private(set) var web: WKWebView!
     private(set) var reports: Reports?
     private var vault: Vault!

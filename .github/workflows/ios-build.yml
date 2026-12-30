@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   verify:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
@@ -23,10 +23,8 @@ jobs:
           persist-credentials: false
       - name: Check project and shared resources
         run: |
-          sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
           xcodebuild -version
           bash -n ios/sign.sh
-          command -v 7zz || command -v 7z
           plutil -lint ios/Deeds.xcodeproj/project.pbxproj ios/Deeds/Info.plist ios/Deeds/PrivacyInfo.xcprivacy
           python3 pack.py --output "$RUNNER_TEMP/shared.html"
           cmp "$RUNNER_TEMP/shared.html" type_chance.html
@@ -46,12 +44,16 @@ jobs:
           if-no-files-found: error
           retention-days: 5
       - name: Simulator build and XCTest
+        shell: bash
         run: |
+          set -eo pipefail
           udid=$(xcrun simctl list -j devices available | python3 ios/simulator.py)
           xcrun simctl boot "$udid"
-          xcodebuild -quiet -project ios/Deeds.xcodeproj -scheme Deeds -configuration Debug \
+          xcodebuild -project ios/Deeds.xcodeproj -scheme Deeds -configuration Debug \
             -destination "platform=iOS Simulator,id=$udid" -derivedDataPath build/sim \
-            -parallel-testing-enabled NO -resultBundlePath build/Results.xcresult test
+            -parallel-testing-enabled NO -resultBundlePath build/Results.xcresult test \
+            | tee "$RUNNER_TEMP/test.log" | grep -E 'error:|warning:|Test [Cc]ase|Test [Ss]uite|Executed |TEST (SUCCEEDED|FAILED)'
+          xcrun xcresulttool get test-results summary --path build/Results.xcresult
           ditto -c -k --keepParent build/sim/Build/Products/Debug-iphonesimulator/Deeds.app build/Deeds-simulator.zip
       - uses: actions/upload-artifact@v6
         if: always()
