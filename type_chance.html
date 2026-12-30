@@ -2254,6 +2254,60 @@ function tap() {
   bead();
   save();
 }
+</script><script>function cloudCard() {
+  if (!native?.cloudInfo) return "";
+  const c = JSON.parse(native.cloudInfo());
+  return `<section id="cloud"><h2>Google Drive</h2>
+ ${
+   c.email
+     ? `<div class="row"><b style="overflow-wrap:anywhere">${esc(c.email)}</b>${I("shield-check")}</div>
+ <p>Avtomatik sinxronlash yoqilgan. ${c.dirty ? "Yuborilmagan o‘zgarishlar bor." : ""}</p>
+ <p role="status">${esc(c.message)}</p>
+ ${c.time ? `<p>Oxirgi tekshiruv · ${esc(new Date(c.time).toLocaleString("uz-UZ"))}</p>` : ""}
+ ${B("Hozir sinxronlash", "native.sync()", "stretch primary")}
+ ${B("Google ruxsatini yangilash", "native.signIn()", "row")}
+ ${B("Hisobni uzish", "disconnectCloud()", "row danger")}`
+     : `<p>Yozuvlar, zikrlar, namozlar, qazo, sozlamalar va saqlangan joylashuv avtomatik sinxronlanadi. Yangi telefonda shu hisob bilan kirsangiz, ma’lumotlar tiklanadi.</p>
+ <p>Drive’dagi ilova papkasiga faqat siz ruxsat berganda ulanadi. Alohida zaxira paroli talab qilinmaydi.</p>
+ ${B("Google orqali kirish", "native.signIn()", "primary stretch")}
+ <p role="status">${esc(c.message)}</p>`
+ }
+ </section>`;
+}
+function renderCloud() {
+  if ($("cloud")) $("cloud").outerHTML = cloudCard();
+}
+function disconnectCloud() {
+  if (
+    confirm(
+      "Avtomatik sinxronlash to‘xtasinmi? Telefon va Google Drive’dagi nusxalar saqlanadi.",
+    )
+  ) {
+    native.signOut();
+    renderCloud();
+  }
+}
+function receiveCloud(raw, id, rev, mail, resolve) {
+  if (
+    $("dlg").open ||
+    $("note")?.value ||
+    document.activeElement?.matches("input,textarea,select")
+  ) {
+    toast("Tahrirdan so‘ng Drive qayta tekshiriladi.");
+    return;
+  }
+  try {
+    const clean = normalize(JSON.parse(raw));
+    if (!native.applyCloud(JSON.stringify(clean), id, rev, mail, resolve))
+      return toast("Ma’lumot o‘zgardi. Qayta sinxronlang.");
+    s = clean;
+    daily();
+    draw();
+    toast("Drive’dan tiklandi");
+  } catch {
+    toast("Drive nusxasi o‘qilmadi. Mahalliy yozuvlar saqlandi.");
+  }
+}
 </script><script>const $ = (id) => document.getElementById(id),
   I = (id) => icons[id] || "",
   esc = (v) =>
@@ -2685,14 +2739,15 @@ const developer = "https://github.com/CodeX-SKY",
 function settings() {
   return (
     col(
-      card(
-        "Sozlamalar",
-        `<label>Profil nomi<input maxlength="30" value="${esc(s.name)}" placeholder="Ismingiz" onchange="s.name=this.value.trim();save();header()"></label><p>Ko‘rinish</p>${group(["Tizim", "Yorug‘", "Tungi"], s.mode, "mode")}<p>Matn o‘lchami</p>${group(["Kichik", "Oddiy", "Yirik", "XL"], s.size, "size")}${B("Keng satr oralig‘i" + I(s.roomy ? "circle-check" : "circle"), "s.roomy=!s.roomy;update()", "row")}
+      cloudCard() +
+        card(
+          "Sozlamalar",
+          `<label>Profil nomi<input maxlength="30" value="${esc(s.name)}" placeholder="Ismingiz" onchange="s.name=this.value.trim();save();header()"></label><p>Ko‘rinish</p>${group(["Tizim", "Yorug‘", "Tungi"], s.mode, "mode")}<p>Matn o‘lchami</p>${group(["Kichik", "Oddiy", "Yirik", "XL"], s.size, "size")}${B("Keng satr oralig‘i" + I(s.roomy ? "circle-check" : "circle"), "s.roomy=!s.roomy;update()", "row")}
 ${native ? B("Tasbeh tebranishi" + I(s.haptic ? "circle-check" : "circle"), "s.haptic=!s.haptic;update()", "row") : ""}
 ${B("Shaxsiy tahlil va tarix" + I("chevron-right"), "openHistory()", "row")}`,
-      ) +
+        ) +
         card(
-          "Zaxira va maxfiylik",
+          "Qo‘lda parolli zaxira",
           `<p>${native ? "Yozuvlar qurilmada Android Keystore va AES-GCM bilan shifrlanadi. Ilovani o‘chirishdan avval zaxira oling." : "Brauzer xotirasidagi yozuvlar ochiq saqlanadi. Shifrlangan saqlash uchun APK’dan foydalaning."}</p>
 <p>Parolli fayl barcha sanalar, zikrlar, yozuvlar, qazo, joylashuv va sozlamalarni o‘z ichiga oladi.</p>
 ${native ? B(I("upload") + " Google Drive’ga yuklash", "backup(true)", "primary stretch") + "<p>Drive ilovasida Google hisobingizga kiring yoki hisobni tanlang. Papkani tanlab saqlashni tasdiqlang. Internet kerak.</p>" : ""}
@@ -2704,7 +2759,7 @@ ${B("Ma’lumotlarni o‘chirish", "clearData()", "row danger")}`,
     col(
       card(
         "APK versiyasi",
-        `<div class="row">Type: 机会 <b>1.1.0 · Beta 1</b></div><p>Hali nashr qilinmagan. Yangilanishlar GitHub Releases’da e’lon qilingach yangi APK’ni yuklab, mavjud ilova ustiga o‘rnating.</p><a class="active" href="${repo ? developer + "/" + repo + "/releases/latest" : developer}">${repo ? "GitHub Releases" : "Dasturchining GitHub sahifasi"} ↗</a>
+        `<div class="row">Type: 机会 <b>1.2.0 · Beta 2</b></div><p>Hali nashr qilinmagan. Yangilanishlar GitHub Releases’da e’lon qilingach yangi APK’ni yuklab, mavjud ilova ustiga o‘rnating.</p><a class="active" href="${repo ? developer + "/" + repo + "/releases/latest" : developer}">${repo ? "GitHub Releases" : "Dasturchining GitHub sahifasi"} ↗</a>
 ${native ? "<p>APK faylini tanlab, paket nomi, imzo va versiyani solishtiring. Keyin uni telefonning Fayllar ilovasidan oching.</p>" + B("Yangi APK’ni tekshirish", "native.checkUpdate()", "stretch primary") : ""}`,
       ) +
         card(
@@ -2970,9 +3025,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</article></details>`,
 }
 function clearData() {
   if (
-    confirm("Barcha yozuvlar va sozlamalar o‘chiriladi. Davom etasizmi?") &&
+    confirm(
+      "Telefondagi yozuvlar o‘chiriladi va sinxronlash uziladi. Drive nusxasi qoladi. Davom etasizmi?",
+    ) &&
     confirm("Bu amalni ortga qaytarib bo‘lmaydi. O‘chirilsinmi?")
   ) {
+    native?.signOut?.();
     s = fresh();
     native?.clearExports?.();
     daily();
