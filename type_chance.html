@@ -1040,6 +1040,98 @@ body.large .score {
     transform: scaleY(0.2);
   }
 }
+.fold > h2 {
+  margin: 0;
+}
+.fold h2 button {
+  width: 100%;
+  padding: 0;
+  background: none;
+  text-align: left;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.fold h2 small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.fold [aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.fold [aria-expanded="true"] {
+  margin-bottom: 12px;
+}
+.habit {
+  user-select: none;
+  -webkit-user-select: none;
+  overflow-wrap: anywhere;
+}
+#dlg {
+  width: min(90vw, 390px);
+  padding: 22px;
+}
+#dlg .stretch {
+  margin-top: 9px;
+}
+#adminStatus {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.weekNotes b {
+  white-space: nowrap;
+  color: var(--green);
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.strip button {
+  flex-direction: column;
+  padding: 9px 0;
+  gap: 4px;
+}
+.strip span {
+  font-size: 0.68rem;
+  opacity: 0.85;
+}
+.strip i {
+  width: 5px;
+  height: 5px;
+  border-radius: 100%;
+}
+.strip i.filled {
+  background: currentColor;
+}
+.journal input {
+  min-width: 0;
+  appearance: none;
+  flex: 1;
+}
+.entry {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+.entry .flex {
+  margin-bottom: 8px;
+}
+.entry button {
+  background: var(--soft);
+  color: var(--green);
+}
+.empty {
+  text-align: center;
+  padding: 18px 0;
+}
+.empty svg.lucide {
+  width: 40px;
+  height: 40px;
+  color: var(--green);
+}
+.empty button {
+  margin: 16px auto 0;
+}
 .brandline {
   display: flex;
   align-items: center;
@@ -2149,7 +2241,7 @@ function chart(full) {
   let vals = days.map((k) => activity(s.days[k])[m]),
     max = Math.max(...vals, [7, 1, 7, 1][m]);
   let stats = ["ta namoz", "ta zikr", "ta odat", "ta qazo o‘qildi"];
-  return `<div class="between flex"><h2>${full ? "Haftalik tahlil" : "Oxirgi 7 kun"}</h2>${full ? "" : B("Batafsil " + I("chevron-right"), "go(5)", "link")}</div>
+  return `<div class="between flex"><h2>${full ? "Haftalik tahlil" : labels[m]}</h2>${full ? "" : B("Batafsil " + I("chevron-right"), "go(5)", "link")}</div>
 ${full ? `<div class="weekNav">${B(I("chevron-left"), "shiftWeek(-7)")}<b>${dateLabel(days[0])} – ${dateLabel(days[6])}</b><button aria-label="Keyingi hafta" onclick="shiftWeek(7)" ${end === 0 ? "disabled" : ""}>${I("chevron-right")}</button></div>` : ""}
 ${group(labels, m, "selectMetric")}
 <div class="chartTop"><div><strong>${sum(vals)}</strong> ${stats[m]}</div><small>${vals.filter(Boolean).length} faol kun</small></div>
@@ -2160,6 +2252,7 @@ ${group(labels, m, "selectMetric")}
       return `<button aria-label="${dateLabel(k)}, ${vals[i]} ${stats[m]}" class="${focusDay ? "focusDay" : ""}" onclick="${full ? "selectDay(" + delta + ")" : "openHistory(" + delta + ")"}"><strong>${vals[i] || "–"}</strong><i><u style="height:${vals[i] ? Math.max(5, (vals[i] * 100) / max) : 0}%"></u></i><span>${weekdays[new Date(k + "T12:00:00").getDay()]}</span><b>${+k.slice(8)}</b></button>`;
     })
     .join("")}</div>
+${full ? `<div class="row weekNotes">Ushbu haftada yozilgan qaydlar <b>${sum(days.map(noteCount))} ta</b></div>` : ""}
 ${comparison(vals, end, m)}<p class="hint">${["Vitr va tahajjud ham hisobga olinadi.", "Har bosish saqlanadi, davra tugamasa ham.", "Bajarilgan odatlar sanaladi.", "Faqat «−» orqali o‘qilgan qazolar sanaladi."][m]}</p>`;
 }
 function openHistory(n = 0) {
@@ -2176,27 +2269,25 @@ function detail() {
       n ? `<div class="row">${phrases[i][0]}<b>${n}</b></div>` : "",
     )
     .join("");
-  const records = s.notes.filter((n) => n.date.slice(0, 10) === k);
+  const listNames = d?.habitNames || s.habits;
   return `<div class="flex between"><h2>${selectedDay === 0 ? "Bugun" : dateLabel(k)}</h2>${selectedDay !== 0 ? B("Bugunga qaytish", "openHistory()", "link") : I("book-open")}</div>
 <label>Sanani tanlang<input type="date" value="${k}" max="${today}" onchange="jumpTo(this.value)"></label>
 ${
-  !d && !records.length
+  !d
     ? "<p>Bu sana uchun yozuv yo‘q.</p>"
     : `
-<div class="summaryTiles">${["Namoz", "Zikr", "Odat", "Qazo o‘qildi"].map((l, i) => `<div><small>${l}</small><strong>${a[i]}${i === 0 || i === 2 ? " / 7" : ""}</strong></div>`).join("")}</div>
+<div class="summaryTiles">${["Namoz", "Zikr", "Odat", "Qazo o‘qildi"].map((l, i) => `<div><small>${l}</small><strong>${a[i]}${i === 0 ? " / 7" : i === 2 ? " / " + Object.keys(listNames).length : ""}</strong></div>`).join("")}</div>
 <h3>Tasbeh · ${d?.rounds || 0} davra</h3>${list || "<p>Bu sanada alohida zikrlar qayd etilmagan.</p>"}
 ${d?.oldRounds ? `<p>Eski versiyadagi ${d.oldRounds} davra uchun bosishlar soni noma’lum.</p>` : ""}
 <details><summary>Namoz va o‘qilgan qazolar</summary>${ids.map((id, i) => `<div class="row">${names[i]}<b>${{ done: "O‘qildi", miss: "Yo‘q", qazo: "Qazo" }[d?.prayers[id]] || "—"}${d?.paid[i] ? " · " + d.paid[i] + " qazo o‘qildi" : ""}</b></div>`).join("")}</details>
-<details><summary>Odatlar va uyqu</summary>${Object.entries(habits)
+<details><summary>Odatlar va uyqu</summary>${Object.entries(listNames)
         .map(
           ([id, l]) =>
-            `<div class="row">${l}${d?.habits[id] ? I("check") : "—"}</div>`,
+            `<div class="row">${esc(l)}${d?.habits[id] ? I("check") : "—"}</div>`,
         )
         .join(
           "",
-        )}<p>Tungi uyqu · ${d?.sleep.night ?? "—"} soat<br>Kunduzgi uyqu · ${d?.sleep.nap ?? "—"} daqiqa</p></details>
-${d?.reflection ? `<h3>Kun xulosasi</h3><article>${esc(d.reflection)}</article>` : ""}
-${records.map((n) => `<article><small>${esc(n.cat)}</small><br>${esc(n.text)}</article>`).join("")}`
+        )}<p>Tungi uyqu · ${d?.sleep.night ?? "—"} soat<br>Kunduzgi uyqu · ${d?.sleep.nap ?? "—"} daqiqa</p></details>`
 }`;
 }
 function historyPage() {
@@ -2301,14 +2392,13 @@ function tap() {
  ${
    c.email
      ? `<div class="row"><b style="overflow-wrap:anywhere">${esc(c.email)}</b>${I("shield-check")}</div>
- <p>Avtomatik sinxronlash yoqilgan. ${c.dirty ? "Yuborilmagan o‘zgarishlar bor." : ""}</p>
+ ${c.dirty ? "<p>Yuklash kutilmoqda</p>" : ""}
  <p role="status">${esc(c.message)}</p>
  ${c.time ? `<p>Oxirgi tekshiruv · ${esc(new Date(c.time).toLocaleString("uz-UZ"))}</p>` : ""}
  ${B("Hozir sinxronlash", "native.sync()", "stretch primary")}
  ${B("Google ruxsatini yangilash", "native.signIn()", "row")}
  ${B("Hisobni uzish", "disconnectCloud()", "row danger")}`
-     : `<p>Yozuvlar, zikrlar, namozlar, qazo, sozlamalar va saqlangan joylashuv avtomatik sinxronlanadi. Yangi telefonda shu hisob bilan kirsangiz, ma’lumotlar tiklanadi.</p>
- <p>Drive’dagi ilova papkasiga faqat siz ruxsat berganda ulanadi. Alohida zaxira paroli talab qilinmaydi.</p>
+     : `<p>Avtomatik zaxira va tiklash</p>
  ${B("Google orqali kirish", "native.signIn()", "primary stretch")}
  <p role="status">${esc(c.message)}</p>`
  }
@@ -2320,7 +2410,7 @@ function renderCloud() {
 function disconnectCloud() {
   if (
     confirm(
-      "Sinxronlash to‘xtasinmi? Kundalik telefonda ochiq qoladi. Boshqa hisobga kirsangiz, uning alohida kundaligi ochiladi.",
+      "Sinxronlash to‘xtasinmi? Yuklanmagan arxiv uchun hisobga qayta kirish kerak. Boshqa hisobga kirsangiz, uning alohida kundaligi ochiladi.",
     )
   ) {
     native.signOut();
@@ -2334,19 +2424,515 @@ function receiveCloud(raw, id, rev, mail, resolve) {
     document.activeElement?.matches("input,textarea,select")
   ) {
     toast("Tahrirdan so‘ng Drive qayta tekshiriladi.");
-    return;
+    return false;
   }
+  let applied = false;
   try {
     const clean = normalize(JSON.parse(raw));
-    if (!native.applyCloud(JSON.stringify(clean), id, rev, mail, resolve))
-      return toast("Ma’lumot o‘zgardi. Qayta sinxronlang.");
+    if (!native.applyCloud(JSON.stringify(clean), id, rev, mail, resolve)) {
+      toast("Ma’lumot o‘zgardi. Qayta sinxronlang.");
+      return false;
+    }
+    applied = true;
+    forgetJournal();
     s = clean;
     daily();
     draw();
     toast("Drive’dan tiklandi");
+    return true;
   } catch {
+    if (applied) {
+      toast("Drive saqlandi. Ilovani qayta oching.");
+      return true;
+    }
     toast("Drive nusxasi o‘qilmadi. Mahalliy yozuvlar saqlandi.");
+    return false;
   }
+}
+</script><script>const expanded = new Set();
+function fold(id, title, score, content) {
+  const open = expanded.has(id);
+  return `<section class="fold"><h2><button id="open-${id}" aria-controls="${id}" aria-expanded="${open}" onclick="toggleFold(this)">
+    ${title}<small>${score}</small>${I("chevron-right")}</button></h2>
+    <div id="${id}" ${open ? "" : "hidden"}>${content}</div></section>`;
+}
+function toggleFold(button) {
+  const id = button.getAttribute("aria-controls");
+  const open = $(id).hidden;
+  if (open) expanded.add(id);
+  else expanded.delete(id);
+  $(id).hidden = !open;
+  button.setAttribute("aria-expanded", open);
+  if (s.haptic) native?.pulse?.(false);
+}
+function habitList(input) {
+  const entries = Object.entries(input);
+  if (
+    !entries.length ||
+    entries.length > 7 ||
+    entries.some(
+      ([id, name]) =>
+        !/^[a-z][a-z0-9_]{0,50}$/.test(id) ||
+        typeof name !== "string" ||
+        !name.trim() ||
+        name.length > 70,
+    )
+  )
+    throw Error("Invalid habits");
+  return Object.fromEntries(entries);
+}
+function habitCard() {
+  const items = Object.entries(s.habits);
+  const count = items.filter(([id]) => day.habits[id]).length;
+  return fold(
+    "habits",
+    "Kunlik odatlar",
+    count + " / " + items.length,
+    `<p>Bosib turing</p>` +
+      items
+        .map(
+          ([id, label]) =>
+            `<button class="row habit ${day.habits[id] ? "accent" : ""}" aria-pressed="${!!day.habits[id]}"
+         onpointerdown="startHold(event,'${id}')" onpointerup="cancelHold()" onpointercancel="cancelHold()"
+         onpointerleave="cancelHold()" oncontextmenu="event.preventDefault();habitMenu('${id}')"
+         onkeydown="if(event.key==='F2')habitMenu('${id}')" onclick="if(!$('dlg').open)setHabit('${id}',!day.habits['${id}'])">
+         ${esc(label)}${I(day.habits[id] ? "circle-check" : "circle")}</button>`,
+        )
+        .join("") +
+      (items.length < 7
+        ? B(I("plus") + " Odat qo‘shish", "habitMenu()", "active stretch")
+        : ""),
+  );
+}
+let hold;
+function cancelHold() {
+  clearTimeout(hold);
+}
+function startHold(event, id) {
+  cancelHold();
+  if (event.isPrimary && event.button === 0)
+    hold = setTimeout(() => {
+      if (event.target.isConnected) habitMenu(id);
+    }, 520);
+}
+function modal(html) {
+  const dlg = $("dlg");
+  if (dlg.open) return;
+  dlg.innerHTML = html;
+  dlg.onclose = () => {
+    dlg.onclose = null;
+    dlg.replaceChildren();
+  };
+  dlg.showModal();
+}
+function habitMenu(id = "") {
+  cancelHold();
+  if ($("dlg").open) return;
+  if (s.haptic) native?.pulse?.(false);
+  modal(
+    `<form onsubmit="event.preventDefault();changeHabit('${id}')">
+    <h3>${id ? "Odatni tahrirlash" : "Yangi odat"}</h3>
+    <input id="habitName" maxlength="70" required aria-label="Odat nomi" value="${esc(s.habits[id])}" placeholder="Odat nomi">
+    <button class="primary stretch">Saqlash</button></form>` +
+      (id
+        ? B(I("circle-check") + " Bajarildi", `setHabit('${id}',true)`, "row") +
+          B(I("circle") + " Bajarilmadi", `setHabit('${id}',false)`, "row") +
+          (Object.keys(s.habits).length > 1
+            ? B("O‘chirish", `changeHabit('${id}',true)`, "danger row")
+            : "<p>Kamida bitta odat qolishi kerak.</p>")
+        : "") +
+      B("Bekor qilish", "$('dlg').close()", "stretch"),
+  );
+}
+function changeHabit(id, remove = false) {
+  const next = { ...s.habits };
+  if (remove) {
+    if (
+      Object.keys(next).length <= 1 ||
+      !confirm("Odat o‘chirilsinmi? Avvalgi kunlar saqlanadi.")
+    )
+      return;
+    delete next[id];
+  } else {
+    const name = $("habitName").value.trim();
+    if (!name || (!id && Object.keys(next).length >= 7)) return;
+    next[id || "h_" + Date.now()] = name;
+  }
+  if (today !== date()) daily();
+  s.habits = day.habitNames = habitList(next);
+  if (remove) delete day.habits[id];
+  $("dlg").close();
+  update();
+}
+function setHabit(id, value) {
+  if (today !== date()) daily();
+  if (!Object.prototype.hasOwnProperty.call(s.habits, id)) return;
+  if ($("dlg").open) $("dlg").close();
+  day.habits[id] = value;
+  if (s.haptic) native?.pulse?.(value);
+  update();
+}
+</script><script>let journalDay,
+  journalRows,
+  journalRequest = 0;
+const pendingArchive = new Map();
+const isoDay = /^\d{4}-\d\d-\d\d$/;
+function noteDate(raw) {
+  const text = String(raw);
+  if (isoDay.test(text.slice(0, 10))) return text.slice(0, 10);
+  const parts = text.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);
+  if (parts)
+    return (
+      parts[3] +
+      "-" +
+      parts[2].padStart(2, "0") +
+      "-" +
+      parts[1].padStart(2, "0")
+    );
+  return date();
+}
+function archiveIndex(input = {}) {
+  const index = {};
+  for (const [k, v] of Object.entries(input)) {
+    if (
+      !isoDay.test(k) ||
+      !/^[a-f0-9]{32}$/.test(v.id) ||
+      !Number.isSafeInteger(v.count) ||
+      v.count < 1
+    )
+      throw Error();
+    index[k] = { id: v.id, count: v.count };
+  }
+  return index;
+}
+function noteCount(k) {
+  return (
+    (s.archive[k]?.count || 0) + s.notes.filter((n) => n.date === k).length
+  );
+}
+// Write the new day before publishing its index. The old version remains valid if a write fails.
+function storeDay(rows) {
+  const data = JSON.stringify(rows);
+  let id;
+  if (native?.archiveWrite) {
+    id = native.archiveWrite(data);
+    if (!id) throw Error();
+  } else {
+    id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) =>
+      n.toString(16).padStart(2, "0"),
+    ).join("");
+    localStorage.setItem(key + ".day." + id, data);
+  }
+  return { id, count: rows.length };
+}
+function discardDay(ref) {
+  if (!ref) return;
+  if (native?.archiveDelete) native.archiveDelete(ref.id);
+  else localStorage.removeItem(key + ".day." + ref.id);
+}
+function forgetJournal(profile = s) {
+  for (const ref of Object.values(profile.archive)) discardDay(ref);
+  journalRows = null;
+  journalDay = date();
+  journalRequest++;
+  expanded.clear();
+}
+function rollJournal() {
+  const old = s.notes;
+  const previous = s.archive;
+  const grouped = new Map();
+  const keep = [];
+  const cutoff = date(-6);
+  for (const [k, d] of Object.entries(s.days)) {
+    if (d.reflection?.trim()) {
+      old.push({ date: k, text: d.reflection, cat: "Kun xulosasi" });
+      d.reflection = "";
+    }
+  }
+  for (const n of old) {
+    if (n.date >= cutoff || previous[n.date]) keep.push(n);
+    else {
+      if (!grouped.has(n.date)) grouped.set(n.date, []);
+      grouped.get(n.date).push(n);
+    }
+  }
+  if (!grouped.size) return;
+  const added = {};
+  try {
+    // Migrate a small batch at a time on first upgrade. Each batch commits independently.
+    for (const [k, rows] of grouped) {
+      if (Object.keys(added).length >= 12) break;
+      added[k] = storeDay(rows);
+    }
+    s.archive = { ...previous, ...added };
+    s.notes = grouped.size > 12 ? old.filter((n) => !added[n.date]) : keep;
+    if (!save()) throw Error();
+    if (grouped.size > 12) {
+      const owner = s;
+      setTimeout(() => {
+        if (owner === s) rollJournal();
+      }, 80);
+    }
+  } catch {
+    s.notes = old;
+    s.archive = previous;
+    for (const ref of Object.values(added)) discardDay(ref);
+    toast("Arxivlash kechiktirildi. Qaydlar saqlandi.");
+  }
+}
+function archiveResult(id, raw) {
+  pendingArchive.get(id)?.(raw);
+  pendingArchive.delete(id);
+}
+async function readDay(k, ref) {
+  if (!ref) return [];
+  let raw = native?.archiveRead
+    ? native.archiveRead(ref.id)
+    : localStorage.getItem(key + ".day." + ref.id);
+  if (!raw && native?.archiveFetch) {
+    const request = ++readDay.serial;
+    raw = await new Promise((resolve) => {
+      pendingArchive.set(request, resolve);
+      native.archiveFetch(ref.id, request);
+    });
+  }
+  const rows = JSON.parse(raw);
+  if (
+    !Array.isArray(rows) ||
+    rows.length !== ref.count ||
+    rows.some((n) => n.date !== k || typeof n.text !== "string")
+  )
+    throw Error();
+  return rows;
+}
+readDay.serial = 0;
+async function fullJournal() {
+  const snapshot = JSON.parse(JSON.stringify(s));
+  for (const [k, ref] of Object.entries(snapshot.archive))
+    snapshot.notes = snapshot.notes.concat(await readDay(k, ref));
+  delete snapshot.archive;
+  return snapshot;
+}
+function pickJournal(k) {
+  if (!isoDay.test(k) || k > today) return;
+  journalDay = k;
+  draw();
+}
+function moveJournal(n) {
+  pickJournal(
+    new Date(Date.parse(journalDay) + n * 86400000).toISOString().slice(0, 10),
+  );
+}
+function notes() {
+  journalDay ||= today;
+  const k = journalDay;
+  const end = 7 * Math.ceil((Date.parse(k) - Date.parse(today)) / 604800000);
+  const days = Array.from({ length: 7 }, (_, i) => date(end - 6 + i));
+  return (
+    col(`<section class="journal">
+    <div class="flex between"><h2>Kundalik</h2><button id="newNote" class="primary" aria-label="Yangi qayd" disabled onclick="editNote()">${I("plus")}</button></div>
+    <div class="weekNav"><button aria-label="Oldingi hafta" onclick="moveJournal(-7)">${I("chevron-left")}</button>
+    <b>${dateLabel(days[0])} – ${dateLabel(days[6])}</b>
+    <button aria-label="Keyingi hafta" onclick="moveJournal(7)" ${!end ? "disabled" : ""}>${I("chevron-right")}</button></div>
+    <div class="strip">${days.map((d) => `<button aria-pressed="${k === d}" class="${k === d ? "primary" : ""}" onclick="pickJournal('${d}')"><span>${weekdays[new Date(d).getUTCDay()]}</span>${+d.slice(8)}<i class="${noteCount(d) ? "filled" : ""}"></i></button>`).join("")}</div>
+    <div class="flex"><input aria-label="Sanani tanlang" type="date" value="${k}" max="${today}" onchange="pickJournal(this.value)">${B("Bugun", "pickJournal(today)", "active")}</div>
+    </section>`) +
+    col(`<section><div class="flex between"><h2>${dateLabel(k)}</h2><small>${s.archive[k] ? "Arxiv · " : ""}${noteCount(k)} ta qayd</small></div>
+    <div id="filters" hidden><input id="search" placeholder="Shu kundan qidirish" type="search" oninput="filterNotes()"><select aria-label="Toifa" id="filter" onchange="filterNotes()"></select></div>
+    <div id="list" aria-live="polite">Yuklanmoqda…</div></section>`)
+  );
+}
+async function showJournal() {
+  const ticket = ++journalRequest,
+    k = journalDay;
+  journalRows = null;
+  try {
+    const archived = s.archive[k] ? await readDay(k, s.archive[k]) : [];
+    if (ticket !== journalRequest || tab !== 3) return;
+    journalRows = s.notes.filter((n) => n.date === k).concat(archived);
+    $("newNote").disabled = false;
+    $("filters").hidden = journalRows.length < 2;
+    $("filter").innerHTML = opts([
+      "Hammasi",
+      ...new Set(journalRows.map((n) => esc(n.cat))),
+    ]);
+    filterNotes();
+  } catch {
+    if (ticket === journalRequest && tab === 3)
+      $("list").innerHTML =
+        "<p>Arxiv ochilmadi. Drive ulanishini tekshiring.</p>" +
+        B("Qayta urinish", "showJournal()", "stretch");
+  }
+}
+function filterNotes() {
+  const term = $("search").value.toLowerCase();
+  $("list").innerHTML =
+    journalRows
+      .map((n, i) =>
+        (!$("filter").selectedIndex || $("filter").value === n.cat) &&
+        (n.text + " " + n.cat).toLowerCase().includes(term)
+          ? `<article class="entry"><div class="flex between"><small>${esc(n.cat)}</small><button aria-label="Qaydni tahrirlash" onclick="editNote(${i})">${I("notebook-pen")}</button></div>${esc(n.text)}</article>`
+          : "",
+      )
+      .join("") ||
+    (journalRows.length
+      ? "<p>Qayd topilmadi.</p>"
+      : `<div class="empty">${I("book-open")}<p>Bu kun uchun qayd yo‘q.</p>${B("Qayd qo‘shish", "editNote()", "active")}</div>`);
+}
+function editNote(i = -1) {
+  if (!journalRows) return;
+  const n = journalRows[i];
+  modal(
+    `<form onsubmit="event.preventDefault();add(${i})"><h3>${n ? "Qaydni tahrirlash" : "Yangi qayd"} · ${dateLabel(journalDay)}</h3>
+    <select id="cat" aria-label="Toifa">${opts([...new Set(["Qayd", ...cats, esc(n?.cat || "Qayd")])], esc(n?.cat))}</select>
+    <textarea id="note" rows="6" required autofocus placeholder="Fikr, saboq yoki duo…">${esc(n?.text)}</textarea>
+    <button class="primary stretch">Saqlash</button></form>` +
+      (n ? B("O‘chirish", `add(${i},true)`, "danger stretch") : "") +
+      B("Bekor qilish", "$('dlg').close()", "stretch"),
+  );
+}
+function add(i = -1, remove = false) {
+  const k = journalDay,
+    rows = [...journalRows];
+  if (remove) {
+    if (!confirm("Qayd o‘chirilsinmi?")) return;
+    rows.splice(i, 1);
+  } else {
+    const text = $("note").value.trim();
+    if (!text) return;
+    const n = { date: k, text, cat: $("cat").value };
+    if (i < 0) rows.unshift(n);
+    else rows[i] = n;
+  }
+  const before = s.notes,
+    ref = s.archive[k];
+  let replacement;
+  try {
+    if (rows.length && k < date(-6)) replacement = storeDay(rows);
+    s.notes = before.filter((n) => n.date !== k);
+    if (replacement) s.archive[k] = replacement;
+    else {
+      delete s.archive[k];
+      s.notes = rows.concat(s.notes);
+    }
+    if (!save()) throw Error();
+  } catch {
+    s.notes = before;
+    if (ref) s.archive[k] = ref;
+    else delete s.archive[k];
+    discardDay(replacement);
+    $("note").setCustomValidity("Saqlanmadi. Xotirani tekshiring.");
+    $("note").reportValidity();
+    $("note").oninput = () => $("note").setCustomValidity("");
+    return;
+  }
+  discardDay(ref);
+  $("dlg").close();
+  draw();
+}
+</script><script>let scheduleKey = "",
+  versionClicks = 0,
+  versionTime = 0;
+function deviceSettings() {
+  let html = "";
+  if (native?.reminders) {
+    const on = native.reminders();
+    html += card(
+      "Eslatmalar",
+      B(
+        "Bomdod, xufton va haftalik tahlil" + I(on ? "circle-check" : "circle"),
+        "changeReminders()",
+        "row",
+      ) + "<p>Haftalik tahlil · yakshanba 21:00</p>",
+    );
+  }
+  if (native?.reportsReady?.())
+    html += card(
+      "Maxfiylik",
+      B(
+        "Faollikni ulashish" + I(native.sharing() ? "circle-check" : "circle"),
+        "changeSharing()",
+        "row",
+      ) + "<p>Ixtiyoriy. Istalgan vaqtda o‘chiring.</p>",
+    );
+  return html;
+}
+function changeReminders() {
+  native.setReminders(!native.reminders());
+  scheduleKey = "";
+  draw();
+}
+function refreshReminders() {
+  if (!native?.reminders?.()) return;
+  const tag = JSON.stringify([today, s.gps, s.city]);
+  if (tag === scheduleKey) return;
+  scheduleKey = tag;
+  const schedule = {};
+  // Build a rolling month/day table in short batches without blocking the first frame.
+  let n = 0;
+  function batch() {
+    if (tag !== scheduleKey || !native.reminders()) return;
+    const end = Math.min(370, n + 12);
+    for (; n < end; n++) {
+      const t = times(n);
+      schedule[date(n).slice(5)] ||= [t[0], t[4]];
+    }
+    if (n === 12 || n === 370) native.schedule(JSON.stringify(schedule));
+    if (n < 370) setTimeout(batch, 15);
+  }
+  setTimeout(batch, 0);
+}
+function changeSharing() {
+  const on = !native.sharing();
+  if (
+    on &&
+    !confirm(
+      "Ismingiz, birinchi kirish sanasi, kunlik foydalanish vaqti, ilova identifikatori va Drive ulangan bo‘lsa Google ismi va pochtangiz Firebase orqali administratorga hamda uning Telegram botiga yuboriladi. Qaydlar va ibodat ma’lumotlari yuborilmaydi. Rozimisiz?",
+    )
+  )
+    return;
+  native.setSharing(on, s.name);
+  draw();
+}
+function resetDevice() {
+  if (native?.reminders) native.setReminders(false);
+  native?.setSharing?.(false, "");
+  scheduleKey = "";
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && $("adminStatus")) {
+    adminTicket++;
+    $("dlg").close();
+  }
+});
+function deviceReady() {
+  if (native?.sharing?.()) native.profileName(s.name);
+  if (native?.openWeekly?.()) openHistory();
+}
+function versionTap() {
+  const now = Date.now();
+  if (now - versionTime > 1400) versionClicks = 0;
+  versionTime = now;
+  if (++versionClicks < 6) return;
+  versionClicks = 0;
+  adminTicket++;
+  modal(`<form onsubmit="event.preventDefault();adminLogin()"><h3>Admin</h3>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN" placeholder="PIN" required pattern="[0-9]{6,12}">
+    <button class="stretch primary">Kirish</button></form>
+    <p id="adminStatus" role="status">${native?.reportsReady?.() ? "" : "Server sozlanmagan."}</p>
+    ${B("Yopish", "$('dlg').close()", "stretch")}`);
+}
+let adminTicket = 0;
+function adminLogin() {
+  const pin = $("pin").value;
+  $("pin").value = "";
+  if (!native?.reportsReady?.()) return;
+  $("adminStatus").textContent = "Tekshirilmoqda…";
+  native.admin(pin, ++adminTicket);
+}
+function adminResult(ticket, result) {
+  if (ticket !== adminTicket || !$("adminStatus") || !$("dlg").open) return;
+  $("adminStatus").textContent = result;
 }
 </script><script>const $ = (id) => document.getElementById(id),
   I = (id) => icons[id] || "",
@@ -2370,7 +2956,7 @@ const names = ["Bomdod", "Peshin", "Asr", "Shom", "Xufton", "Vitr", "Tahajjud"],
     "stars",
     "sparkles",
   ];
-const habits = {
+const legacyHabits = {
   codex_am: "Codex → English → Codex",
   podcast_quran: "Podkast yoki Qur’on tinglash",
   qazo_goal: "Qazo namoz o‘qish",
@@ -2416,9 +3002,11 @@ function normalize(o) {
   if (!o || !o.days || !Array.isArray(o.notes) || !o.qazo || !o.tasbeh)
     throw Error();
   const num = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : 0);
+  const habits = habitList(o.habits || legacyHabits);
   const days = {};
   for (const [k, d] of Object.entries(o.days)) {
     if (!/^\d{4}-\d\d-\d\d$/.test(k) || !d.prayers || !d.habits) throw Error();
+    const habitNames = d.habitNames ? habitList(d.habitNames) : habits;
     days[k] = {
       prayers: Object.fromEntries(
         ids.map((id) => [
@@ -2426,8 +3014,9 @@ function normalize(o) {
           ["done", "miss", "qazo"].includes(d.prayers[id]) ? d.prayers[id] : "",
         ]),
       ),
+      habitNames,
       habits: Object.fromEntries(
-        Object.keys(habits).map((id) => [id, !!d.habits[id]]),
+        Object.keys(habitNames).map((id) => [id, !!d.habits[id]]),
       ),
       sleep: {
         night: d.sleep?.night == null ? undefined : +d.sleep.night || 0,
@@ -2442,10 +3031,12 @@ function normalize(o) {
   }
   return {
     days,
+    habits,
+    archive: archiveIndex(o.archive),
     notes: o.notes.map((n) => ({
       text: String(n.text),
-      date: String(n.date),
-      cat: String(n.cat),
+      date: noteDate(n.date),
+      cat: String(n.cat || "Qayd"),
     })),
     qazo: Object.fromEntries(
       ids.slice(0, 6).map((id) => [id, num(o.qazo[id])]),
@@ -2477,7 +3068,17 @@ const valid = (g) =>
   g[0] <= 46 &&
   g[1] >= 55 &&
   g[1] <= 74;
-const fresh = () => normalize({ days: {}, notes: [], qazo: {}, tasbeh: {} });
+const fresh = () =>
+  normalize({
+    days: {},
+    notes: [],
+    qazo: {},
+    tasbeh: {},
+    habits: {
+      deep_work: legacyHabits.deep_work,
+      night_plan: legacyHabits.night_plan,
+    },
+  });
 function toast(t) {
   $("toast").textContent = t;
   clearTimeout(timer);
@@ -2500,9 +3101,11 @@ const uz = (n = 0) =>
   date = (n) => uz(n).slice(0, 10);
 function daily() {
   today = date();
+  rollJournal();
   day = s.days[today] ??= {
     prayers: {},
     habits: {},
+    habitNames: s.habits,
     sleep: {},
     reflection: "",
     rounds: 0,
@@ -2560,11 +3163,6 @@ function update() {
   save();
   draw();
 }
-function toggle(id) {
-  if (today !== date()) daily();
-  day.habits[id] = !day.habits[id];
-  update();
-}
 function home() {
   let a = times();
   return (
@@ -2600,18 +3198,12 @@ function home() {
         ),
     ) +
     col(
-      `<section id="chart">${chart(false)}</section>` +
-        card(
-          `Kunlik odatlar <small>${Object.values(day.habits).filter(Boolean).length} / 7</small>`,
-          Object.entries(habits)
-            .map(([id, n]) =>
-              B(
-                n + I(day.habits[id] ? "circle-check" : "circle"),
-                `toggle('${id}')`,
-                "row " + (day.habits[id] ? "accent" : ""),
-              ),
-            )
-            .join(""),
+      habitCard() +
+        fold(
+          "week",
+          "Oxirgi 7 kun",
+          "",
+          `<div id="chart">${chart(false)}</div>`,
         ) +
         card(
           "Uyqu",
@@ -2654,8 +3246,8 @@ function faith() {
           `<div class="flex"><select aria-label="Shahar" onchange="if(this.value in cities){s.city=this.value;s.gps=null;update()}">${opts(s.gps ? [place(), ...Object.keys(cities)] : Object.keys(cities), place())}</select>${B(I("locate-fixed") + " GPS", "locate()", "active")}</div>
 <div class="flex between">${B(I("chevron-left"), "offset--;draw()")}${B(offset === 0 ? "Bugun · " + dateLabel(today) : dateLabel(date(offset)) + " " + date(offset).slice(0, 4), "offset=0;draw()")}${B(I("chevron-right"), "offset++;draw()")}</div>
 ${[0, 5, 1, 2, 3, 4].map((i) => `<div class="row"><div class="flex">${I(i === 5 ? "sunrise" : symbols[i])}${i === 5 ? "Quyosh chiqishi" : names[i]}</div><b>${a[i]}</b></div>`).join("")}
-<p>Taxminiy vaqtlar · UTC+5. Adhan, Karachi (18°/18°), hanafiy asr. Rasmiy taqvimdan farq qilishi mumkin.</p>
-<a href="https://t.me/fatvouz_taqvim_bot">Fatvo markazi taqvimi ↗</a><p>GPS bir marta aniqlanadi. Safarda qayta bosing. Shahar tanlansa koordinatalar o‘chadi.</p>`,
+<p>Rasmiy vaqtdan farq qilishi mumkin</p>
+<a href="https://t.me/fatvouz_taqvim_bot">Fatvo markazi taqvimi ↗</a>`,
         ),
     ) +
     col(
@@ -2730,68 +3322,24 @@ function debt() {
     )
   );
 }
-function notes() {
-  return (
-    col(
-      card(
-        "Shaxsiy qoidalar",
-        `<p>Reality → Truth → Logic → Values → Execution</p><label>Bugungi ishlarim kelajakdagi o‘zimni kuchaytiryaptimi?<textarea oninput="day.reflection=this.value;save()" placeholder="Bugungi xulosa…">${esc(day.reflection)}</textarea></label>`,
-      ) +
-        card(
-          "Yangi yozuv",
-          `<select id="cat">${opts(cats)}</select><textarea id="note" placeholder="Fikr, saboq yoki duo…"></textarea>${B("Saqlash", "add()", "stretch primary")}`,
-        ),
-    ) +
-    col(
-      card(
-        "Kundalik",
-        `<input id="search" type="search" placeholder="Qidirish…" oninput="filterNotes()"><select id="filter" onchange="filterNotes()">${opts(["Hammasi", ...cats])}</select><div id="list"></div>`,
-      ),
-    )
-  );
-}
-function add() {
-  let text = $("note").value.trim();
-  if (!text) return toast("Matn kiriting");
-  s.notes.unshift({ text, cat: $("cat").value, date: today });
-  update();
-}
-function removeNote(i) {
-  if (confirm("Yozuv o‘chirilsinmi?")) {
-    s.notes.splice(i, 1);
-    save();
-    filterNotes();
-  }
-}
-function filterNotes() {
-  $("list").innerHTML =
-    s.notes
-      .map((n, i) =>
-        (!$("filter").selectedIndex || $("filter").value === n.cat) &&
-        (n.text + n.cat).toLowerCase().includes($("search").value.toLowerCase())
-          ? `<div class="row"><article><small>${esc(n.cat)} · ${esc(n.date)}</small><br>${esc(n.text)}</article>${B(I("trash-2"), `removeNote(${i})`, "danger")}</div>`
-          : "",
-      )
-      .join("") || "<p>Yozuv topilmadi.</p>";
-}
 const developer = "https://github.com/CodeX-SKY",
   repo = "Type-Chance";
 function settings() {
   return (
     col(
       cloudCard() +
+        deviceSettings() +
         card(
           "Sozlamalar",
-          `<label>Profil nomi<input maxlength="30" value="${esc(s.name)}" placeholder="Ismingiz" onchange="s.name=this.value.trim();save();header()"></label><p>Ko‘rinish</p>${group(["Tizim", "Yorug‘", "Tungi"], s.mode, "mode")}<p>Matn o‘lchami</p>${group(["Kichik", "Oddiy", "Yirik", "XL"], s.size, "size")}${B("Keng satr oralig‘i" + I(s.roomy ? "circle-check" : "circle"), "s.roomy=!s.roomy;update()", "row")}
-${native ? B("Tasbeh tebranishi" + I(s.haptic ? "circle-check" : "circle"), "s.haptic=!s.haptic;update()", "row") : ""}
+          `<label>Profil nomi<input maxlength="30" value="${esc(s.name)}" placeholder="Ismingiz" onchange="s.name=this.value.trim();save();header();native?.profileName?.(s.name)"></label><p>Ko‘rinish</p>${group(["Tizim", "Yorug‘", "Tungi"], s.mode, "mode")}<p>Matn o‘lchami</p>${group(["Kichik", "Oddiy", "Yirik", "XL"], s.size, "size")}${B("Keng satr oralig‘i" + I(s.roomy ? "circle-check" : "circle"), "s.roomy=!s.roomy;update()", "row")}
+${native ? B("Tebranish" + I(s.haptic ? "circle-check" : "circle"), "s.haptic=!s.haptic;update()", "row") : ""}
 ${B("Shaxsiy tahlil va tarix" + I("chevron-right"), "openHistory()", "row")}`,
         ) +
         card(
           "Qo‘lda parolli zaxira",
-          `<p>${native ? "Yozuvlar qurilmada Android Keystore va AES-GCM bilan shifrlanadi. Ilovani o‘chirishdan avval zaxira oling." : "Brauzer xotirasidagi yozuvlar ochiq saqlanadi. Shifrlangan saqlash uchun APK’dan foydalaning."}</p>
-<p>Parolli fayl barcha sanalar, zikrlar, yozuvlar, qazo, joylashuv va sozlamalarni o‘z ichiga oladi.</p>
-${native ? B(I("upload") + " Google Drive’ga yuklash", "backup(true)", "primary stretch") + "<p>Drive ilovasida Google hisobingizga kiring yoki hisobni tanlang. Papkani tanlab saqlashni tasdiqlang. Internet kerak.</p>" : ""}
-${B(I("download") + " Zaxira olish", "backup()", "stretch")}<p>Faylni qurilmada saqlang. Tiklash uchun telefondan yoki Drive’dan JSON faylini tanlang.</p>
+          `<p>${native ? "Tiklash uchun parolni saqlang." : "Brauzer xotirasi shifrlanmagan."}</p>
+${native ? B(I("upload") + " Google Drive’ga yuklash", "backup(true)", "primary stretch") : ""}
+${B(I("download") + " Zaxira olish", "backup()", "stretch")}
 ${B(I("upload") + " Fayldan tiklash", "restore()", "stretch")}<input hidden style="display:none" type="file" id="file" onchange="readBackup(this.files[0])">
 ${B("Ma’lumotlarni o‘chirish", "clearData()", "row danger")}`,
         ),
@@ -2799,7 +3347,7 @@ ${B("Ma’lumotlarni o‘chirish", "clearData()", "row danger")}`,
     col(
       card(
         "APK versiyasi",
-        `<div class="row">Type: 机会 <b>1.2.1 · Beta 3</b></div><p>Hali nashr qilinmagan. Yangilanishlar GitHub Releases’da e’lon qilingach yangi APK’ni yuklab, mavjud ilova ustiga o‘rnating.</p><a class="active" href="${repo ? developer + "/" + repo + "/releases/latest" : developer}">${repo ? "GitHub Releases" : "Dasturchining GitHub sahifasi"} ↗</a>
+        `<div class="row">Type: 机会 <button id="version" onclick="versionTap()">1.3.0 · Beta 4</button></div><p>Hali nashr qilinmagan. Yangilanishlar GitHub Releases’da e’lon qilingach yangi APK’ni yuklab, mavjud ilova ustiga o‘rnating.</p><a class="active" href="${repo ? developer + "/" + repo + "/releases/latest" : developer}">${repo ? "GitHub Releases" : "Dasturchining GitHub sahifasi"} ↗</a>
 ${native ? "<p>APK faylini tanlab, paket nomi, imzo va versiyani solishtiring. Keyin uni telefonning Fayllar ilovasidan oching.</p>" + B("Yangi APK’ni tekshirish", "native.checkUpdate()", "stretch primary") : ""}`,
       ) +
         card(
@@ -3072,6 +3620,8 @@ function clearData() {
   ) {
     if (native?.clearProfile && !native.clearProfile())
       return toast("Profilni tozalab bo‘lmadi.");
+    resetDevice();
+    forgetJournal();
     s = fresh();
     native?.clearExports?.();
     daily();
@@ -3134,13 +3684,15 @@ function draw() {
     )
     .join("");
   if (tab === 1) bead();
-  if (tab === 3) filterNotes();
+  if (tab === 3) showJournal();
+  refreshReminders();
 }
 function go(i, keep = false) {
   if (!keep) {
     selectedDay = 0;
     weekEnd = 0;
   }
+  if (i === 3 && tab !== 3) journalDay = today;
   tab = i;
   offset = 0;
   draw();
@@ -3159,7 +3711,10 @@ function go(i, keep = false) {
 }
 function tick() {
   if (today !== date()) {
+    if ($("dlg").open) return;
+    const wasToday = journalDay === today;
     daily();
+    if (wasToday) journalDay = today;
     draw();
   } else if ($("next")) $("next").innerHTML = next();
 }
@@ -3169,6 +3724,7 @@ function password(create) {
     dlg.innerHTML = `<form method="dialog"><h3>Zaxira paroli</h3><p>${create ? "Kamida 10 belgi kiriting. Parolni tiklab bo‘lmaydi." : "Faylni ochish uchun parolni kiriting."}</p><input id="pass" type="password" required minlength="10">${create ? '<input type="password" placeholder="Parolni takrorlang" required id="again">' : ""}<div class="flex"><button type="button" onclick="$('dlg').close('cancel')">Bekor qilish</button><button class="primary" value="ok">Davom etish</button></div></form>`;
     dlg.returnValue = "";
     dlg.onclose = () => {
+      dlg.onclose = null;
       let p = $("pass").value;
       if (create && dlg.returnValue === "ok" && p !== $("again").value) {
         toast("Parollar mos emas");
@@ -3214,7 +3770,7 @@ async function backup(drive = false) {
       cipher = await crypto.subtle.encrypt(
         { name: "AES-GCM", iv },
         await derive(p, salt),
-        enc.encode(JSON.stringify(s)),
+        enc.encode(JSON.stringify(await fullJournal())),
       ),
       data = JSON.stringify({
         type: 1,
@@ -3232,7 +3788,7 @@ async function backup(drive = false) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   } catch {
-    toast("Zaxira olinmadi");
+    toast("Zaxira olinmadi. Arxiv uchun Drive ulanishini tekshiring.");
   }
 }
 function restore() {
@@ -3263,6 +3819,7 @@ async function loadBackup(raw) {
         ),
       );
     }
+    if (Object.keys(o.archive || {}).length) throw Error();
     let clean = normalize(o);
     if (
       confirm("Hozirgi ma’lumotlar fayldagi yozuvlar bilan almashtirilsinmi?")
@@ -3270,7 +3827,10 @@ async function loadBackup(raw) {
       let old = s;
       s = clean;
       if (!save()) s = old;
-      else toast("Tiklandi");
+      else {
+        forgetJournal(old);
+        toast("Tiklandi");
+      }
       daily();
       draw();
     }
@@ -3286,6 +3846,7 @@ try {
   daily();
   draw();
   if (!native && raw && save()) localStorage.removeItem(legacy);
+  deviceReady();
   setInterval(tick, 15000);
   document.addEventListener("visibilitychange", tick);
 } catch (e) {
