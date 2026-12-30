@@ -1039,6 +1039,46 @@ body.large .score {
   from {
     transform: scaleY(0.2);
   }
+}
+.brandline {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.brandline svg {
+  flex: none;
+  filter: drop-shadow(0 5px 6px #082c3020);
+}
+.brandline h1 {
+  font-size: clamp(20px, 1.4rem, 28px);
+  letter-spacing: -0.045em;
+}
+.brandline small {
+  font-size: clamp(12px, 0.84rem, 16px);
+}
+header .avatar {
+  background: var(--paper);
+  color: var(--green);
+  border: 1px solid var(--line);
+  flex: none;
+}
+header .avatar:after {
+  background: var(--green);
+  color: var(--paper);
+}
+@media (max-width: 365px) {
+  .brandline {
+    gap: 9px;
+  }
+  .brandline svg {
+    width: 44px;
+  }
+  .brandline h1 {
+    font-size: 20px;
+  }
+  .brandline small {
+    font-size: 13px;
+  }
 }</style></head><body><header id="top"></header><main id="main"></main><nav id="nav"></nav><div id="toast" role="status"></div><dialog id="dlg"></dialog><script>(function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? factory(exports) :
   typeof define === 'function' && define.amd ? define(['exports'], factory) :
@@ -2280,7 +2320,7 @@ function renderCloud() {
 function disconnectCloud() {
   if (
     confirm(
-      "Avtomatik sinxronlash to‘xtasinmi? Telefon va Google Drive’dagi nusxalar saqlanadi.",
+      "Sinxronlash to‘xtasinmi? Kundalik telefonda ochiq qoladi. Boshqa hisobga kirsangiz, uning alohida kundaligi ochiladi.",
     )
   ) {
     native.signOut();
@@ -2735,7 +2775,7 @@ function filterNotes() {
       .join("") || "<p>Yozuv topilmadi.</p>";
 }
 const developer = "https://github.com/CodeX-SKY",
-  repo = "";
+  repo = "Type-Chance";
 function settings() {
   return (
     col(
@@ -2759,7 +2799,7 @@ ${B("Ma’lumotlarni o‘chirish", "clearData()", "row danger")}`,
     col(
       card(
         "APK versiyasi",
-        `<div class="row">Type: 机会 <b>1.2.0 · Beta 2</b></div><p>Hali nashr qilinmagan. Yangilanishlar GitHub Releases’da e’lon qilingach yangi APK’ni yuklab, mavjud ilova ustiga o‘rnating.</p><a class="active" href="${repo ? developer + "/" + repo + "/releases/latest" : developer}">${repo ? "GitHub Releases" : "Dasturchining GitHub sahifasi"} ↗</a>
+        `<div class="row">Type: 机会 <b>1.2.1 · Beta 3</b></div><p>Hali nashr qilinmagan. Yangilanishlar GitHub Releases’da e’lon qilingach yangi APK’ni yuklab, mavjud ilova ustiga o‘rnating.</p><a class="active" href="${repo ? developer + "/" + repo + "/releases/latest" : developer}">${repo ? "GitHub Releases" : "Dasturchining GitHub sahifasi"} ↗</a>
 ${native ? "<p>APK faylini tanlab, paket nomi, imzo va versiyani solishtiring. Keyin uni telefonning Fayllar ilovasidan oching.</p>" + B("Yangi APK’ni tekshirish", "native.checkUpdate()", "stretch primary") : ""}`,
       ) +
         card(
@@ -3026,15 +3066,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</article></details>`,
 function clearData() {
   if (
     confirm(
-      "Telefondagi yozuvlar o‘chiriladi va sinxronlash uziladi. Drive nusxasi qoladi. Davom etasizmi?",
+      "Joriy profilning telefondagi yozuvlari o‘chiriladi va sinxronlash uziladi. Drive nusxasi qoladi. Davom etasizmi?",
     ) &&
     confirm("Bu amalni ortga qaytarib bo‘lmaydi. O‘chirilsinmi?")
   ) {
-    native?.signOut?.();
+    if (native?.clearProfile && !native.clearProfile())
+      return toast("Profilni tozalab bo‘lmadi.");
     s = fresh();
     native?.clearExports?.();
     daily();
-    update();
+    if (native?.clearProfile) draw();
+    else update();
   }
 }
 function mode(i) {
@@ -3059,7 +3101,14 @@ system.addEventListener("change", theme);
 function header() {
   let d = new Date(today + "T12:00:00");
   $("top").innerHTML =
-    `<div><h1>Type: 机会</h1><small>${["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"][d.getDay()]}, ${d.getDate()}-${"yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr".split(" ")[d.getMonth()]}</small></div><button aria-label="Sozlamalar" class="avatar" onclick="go(4)">${s.name ? esc(Array.from(s.name)[0].toUpperCase()) : I("user-round")}</button>`;
+    `<div class="brandline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="52" height="52" role="img" aria-label="Type: 机会">
+<rect width="96" height="96" rx="29" fill="#0B514D"/>
+<path fill="#137065" d="M0 44V29Q0 0 29 0H67Q96 0 96 29V44Q48 10 0 44Z"/>
+<path fill="#FFE4A9" d="M49 13C27 16 26 48 49 50C58 51 66 45 68 36C51 47 35 26 49 13Z"/>
+<path fill="#FFCF72" d="M61 13Q62 23 71 24Q62 25 61 35Q60 25 51 24Q60 23 61 13Z"/>
+<path fill="#FCF8E9" d="M16 43Q30 45 45 59V75Q32 61 16 60ZM80 43Q66 45 51 59V75Q64 61 80 60Z"/>
+<path fill="#70D5B6" d="M12 65Q31 65 44 81Q27 72 12 73ZM84 65Q65 65 52 81Q69 72 84 73Z"/>
+</svg><div><h1>${["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"][d.getDay()]}</h1><small>${d.getDate()}-${"yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr".split(" ")[d.getMonth()]} · ${d.getFullYear()}</small></div></div><button aria-label="Sozlamalar" class="avatar" onclick="go(4)">${s.name ? esc(Array.from(s.name)[0].toUpperCase()) : I("user-round")}</button>`;
 }
 function draw() {
   theme();
