@@ -1109,6 +1109,9 @@ body.large .score {
   appearance: none;
   flex: 1;
 }
+.backupActions { display:grid; gap:12px; margin:14px 0; }
+#releaseStatus:empty { display:none; }
+#releaseStatus { margin:0; }
 .entry {
   border-top: 1px solid var(--line);
   padding-top: 9px;
@@ -1170,6 +1173,506 @@ header .avatar:after {
   }
   .brandline small {
     font-size: 13px;
+  }
+}/* Daylight and night palettes share the same surface hierarchy. */
+:root {
+  --bg: #edf3f5;
+  --paper: #fff;
+  --green: #056554;
+  --soft: #d8f4eb;
+  --ink: #13263b;
+  --dim: #51647a;
+  --line: #dee7ea;
+  --glass: linear-gradient(122deg, #fffffff7, #f9fcffed);
+  --edge: linear-gradient(135deg, #fff, #bdd6e161 50%, #b8ccd281);
+  --halo: #91ded239;
+  --accent: #11685d;
+  --dock: #ffffffeb;
+  --mainfill: linear-gradient(118deg, #045e50, #117460);
+  --onfill: white;
+}
+:root.dark {
+  --bg: #0a0a0c;
+  --paper: #181b22;
+  --green: #6ef0c7;
+  --soft: #123931;
+  --ink: #f5f6fa;
+  --dim: #afbac9;
+  --line: #ffffff17;
+  --gold: #ffd290;
+  --red: #ff968b;
+  --glass: linear-gradient(130deg, #1c2026ec, #121419f7);
+  --edge: linear-gradient(132deg, #ffffff32, #ffffff0b 46%, #ffffff20);
+  --halo: #38529c2e;
+  --accent: #89f5d2;
+  --dock: #15171dee;
+  --mainfill: linear-gradient(120deg, #a1f9d5, #57e4b6);
+  --onfill: #062e27;
+}
+body {
+  background:
+    radial-gradient(ellipse 100% 460px at 22% 0, var(--halo), transparent),
+    var(--bg);
+  background-attachment: fixed;
+  font-variant-numeric: tabular-nums;
+}
+body[data-tab="1"] {
+  --halo: #05b98027;
+}
+body[data-tab="3"] {
+  --halo: #9173f632;
+}
+.dark body[data-tab="1"] {
+  --glass: linear-gradient(130deg, #102c26ee, #0f1719fa);
+  --edge: linear-gradient(138deg, #f8d38759, #e6c38112 52%, #77dbb335);
+  --mainfill: linear-gradient(105deg, #ffe4ad, #efbd70);
+  --onfill: #35290e;
+}
+.dark body[data-tab="3"] {
+  --green: #c3b0ff;
+  --soft: #33284e;
+  --onfill: #211336;
+  --mainfill: linear-gradient(120deg, #dcc7ff, #b29afe);
+}
+.dark body[data-tab="2"] {
+  --halo: #ff9a5424;
+  --gold: #ffd7a3;
+}
+.dark body[data-tab="5"] {
+  --halo: #4994ff30;
+}
+.dark body[data-tab="4"] {
+  --halo: #00b89223;
+}
+section,
+dialog#dlg {
+  border: 1px solid transparent;
+  background:
+    var(--glass) padding-box,
+    var(--edge) border-box;
+  backdrop-filter: blur(13px);
+  box-shadow: 0 8px 28px #163a5110;
+}
+.dark section {
+  box-shadow: 0 14px 32px #0002;
+}
+main,
+.col {
+  gap: 14px;
+}
+button.primary,
+nav button.active {
+  background: var(--mainfill);
+  color: var(--onfill);
+}
+nav {
+  background: var(--dock);
+  border-color: var(--line);
+  backdrop-filter: blur(23px) saturate(1.4);
+  box-shadow: 0 7px 33px #02091629;
+}
+nav button.active {
+  border-radius: 21px;
+}
+button,
+select,
+input,
+textarea {
+  font-variant-numeric: tabular-nums;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--green);
+}
+h2 {
+  font-size: 1.16rem;
+  letter-spacing: -0.035em;
+}
+h2 svg.lucide {
+  margin-right: 4px;
+  vertical-align: -0.19em;
+  color: var(--green);
+}
+.hero {
+  box-shadow:
+    0 8px 26px #33244f22,
+    inset 0 0 0 1px #ffebca36;
+  border-radius: 26px;
+}
+.hero::before {
+  background: linear-gradient(90deg, #161c43f7, #201d4c9e 35%, transparent 72%);
+}
+.hero strong {
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+.hero h3 {
+  color: #ffe1ab;
+}
+#next small:last-child {
+  font-size: 0.72rem;
+}
+header .avatar:after {
+  display: none;
+}
+header .avatar {
+  background: var(--paper);
+  border-color: var(--line);
+  box-shadow: 0 3px 16px #14335412;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.tile {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-direction: column;
+  text-align: left;
+  min-height: 122px;
+  padding: 15px;
+  font-size: 0.94rem;
+  border: 1px solid transparent;
+  border-radius: 23px;
+  color: #e4fff6;
+  background:
+    radial-gradient(circle at 79% 90%, #27edac33, transparent 61%) padding-box,
+    linear-gradient(134deg, #0d4a43, #0a2b2b) padding-box,
+    linear-gradient(130deg, #8efbd4b0, #59ecb921 61%, #64f5c968) border-box;
+}
+#open-deeds {
+  color: #fff0d6;
+  background:
+    radial-gradient(circle at 80% 100%, #f9786b55, transparent 66%) padding-box,
+    linear-gradient(140deg, #492748, #361f39) padding-box,
+    linear-gradient(135deg, #ffb98f94, #ff9eae24 66%, #ffa59b6b) border-box;
+}
+.tile span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  width: 100%;
+  font-weight: 790;
+  letter-spacing: -0.025em;
+}
+.tile span svg {
+  width: 17px;
+  height: 17px;
+  opacity: 0.86;
+  transition: transform 0.32s ease;
+}
+.tile[aria-expanded="true"] span svg {
+  transform: rotate(180deg);
+}
+.tile strong {
+  font-size: 1.93rem;
+  letter-spacing: -0.045em;
+  color: #a6ffdc;
+  line-height: 1.18;
+}
+.tile small {
+  font-size: 0.9rem;
+  font-weight: 660;
+  letter-spacing: 0;
+  color: #d1ede5;
+}
+#open-deeds strong {
+  color: #ffce8f;
+}
+#open-deeds small {
+  color: #ffdaca;
+}
+.orbit,
+.lotus {
+  position: absolute;
+  right: 5%;
+  bottom: 6%;
+  width: 42%;
+  max-height: 65%;
+  z-index: -1;
+  filter: drop-shadow(0 0 7px #7ff8c022);
+}
+.lotus {
+  width: 53%;
+  right: 3%;
+  bottom: 7%;
+  filter: drop-shadow(0 0 6px #ff84786b);
+}
+.tray {
+  min-width: 0;
+}
+#deeds section {
+  --edge: linear-gradient(132deg, #ffab8366, #f584a01a, #f9c86626);
+}
+.deed span {
+  margin-right: auto;
+}
+.deed svg:first-child {
+  margin-right: 7px;
+  color: var(--gold);
+}
+.deed[aria-pressed="true"] {
+  color: var(--green);
+}
+.deedWeek {
+  background: var(--bg);
+  border-radius: 18px;
+  padding: 3px 13px 14px;
+  margin-top: 12px;
+  font-size: 0.86rem;
+}
+.deedWeek .row {
+  border: 0;
+}
+.deedWeek b {
+  margin-left: auto;
+}
+.deedPlot {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.deedPlot span {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--dim);
+}
+.deedPlot i {
+  display: block;
+  margin: 4px auto;
+  height: 47px;
+  border-radius: 8px;
+  width: 65%;
+  background:
+    linear-gradient(0deg, #e78867, #ffcf88) bottom/100% var(--percent) no-repeat,
+    var(--line);
+}
+.deedPlot b {
+  color: var(--ink);
+}
+.deed[aria-pressed="false"] svg:last-child,
+.habit[aria-pressed="false"] svg {
+  color: var(--dim);
+}
+#habits section {
+  --edge: linear-gradient(130deg, #2ce2a677, #30cb9b11);
+}
+#habits p {
+  margin: 0;
+  color: var(--green);
+}
+.prayer {
+  min-height: 65px;
+}
+.status button {
+  min-height: 43px;
+}
+.status button:first-child.active {
+  background: #09765b;
+}
+.dark .status button:first-child.active {
+  color: #062e27;
+  background: #72edbf;
+}
+.dark .status button:nth-child(2).active {
+  color: #372004;
+  background: #ffbc62;
+}
+.dark .status button:last-child.active {
+  color: #361119;
+  background: #ff9d95;
+}
+.dark .status button:last-child:not(.active) {
+  color: #ffaba3;
+  background: #ff877513;
+}
+.dark .debtHead,
+.dark .run {
+  background: linear-gradient(123deg, #164841, #193137);
+  border: 1px solid #ffd89138;
+}
+.dark .debt button:first-child {
+  color: #102824;
+  background: #81ebc3;
+}
+.dark .plot .focusDay u,
+.dark .plot u {
+  background: linear-gradient(#98f9cb, #21b194);
+}
+.dark .plot .focusDay u {
+  background: linear-gradient(#ffdf9a, #fb8761);
+}
+.dark .plot .focusDay {
+  background: #ffb77117;
+}
+#tasbeh {
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 59%, #10cb9030, transparent)
+      padding-box,
+    var(--glass) padding-box,
+    var(--edge) border-box;
+}
+#bead {
+  background: radial-gradient(
+    ellipse at 48% 22%,
+    #0b8662,
+    #064838 57%,
+    #042d2c
+  );
+  box-shadow:
+    0 0 0 5px #c9903a25,
+    0 0 0 7px #d39b3e6b,
+    0 0 46px #06c08544,
+    inset 0 0 20px #022923ad;
+  color: #fff6d8;
+}
+#bead b {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+}
+#arabic,
+#reward,
+body[data-tab="1"] h2 {
+  color: var(--gold);
+}
+.dark .journal .strip .filled {
+  box-shadow: 0 0 8px currentColor;
+}
+.dark .weekNotes b {
+  color: var(--gold);
+}
+.weekNotes {
+  gap: 7px;
+  font-size: 0.9rem;
+}
+.burst {
+  position: fixed;
+  z-index: 15;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+.burst i {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  left: -6px;
+  top: -6px;
+  background: #ffc14f;
+  clip-path: polygon(
+    50% 0,
+    65% 35%,
+    100% 50%,
+    65% 65%,
+    50% 100%,
+    35% 65%,
+    0 50%,
+    35% 35%
+  );
+  animation: spark 0.64s ease-out both;
+}
+.burst i:nth-child(even) {
+  background: #48e8b6;
+  width: 10px;
+  height: 10px;
+}
+@keyframes spark {
+  from {
+    transform: translate(0, 0) scale(0.2);
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--x), var(--y)) scale(0.62) rotate(85deg);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #dlg[open] {
+    animation: blossom 0.34s cubic-bezier(0.22, 1.42, 0.33, 1);
+  }
+  details[open] > :not(summary) {
+    animation: blossom 0.3s cubic-bezier(0.22, 1.42, 0.33, 1);
+  }
+  @keyframes blossom {
+    from {
+      opacity: 0.1;
+      transform: scale(0.96) translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active,
+  a:active,
+  #bead:active {
+    transform: none;
+  }
+  .burst {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .tile {
+    min-height: 108px;
+    padding: 12px;
+    font-size: 0.84rem;
+  }
+  .tile strong {
+    font-size: 1.6rem;
+  }
+  .tile small {
+    font-size: 0.77rem;
+  }
+  .tiles {
+    gap: 9px;
+  }
+  h2 {
+    font-size: 1.06rem;
+  }
+}
+.large .tile {
+  min-height: 142px;
+}
+.large .tile strong {
+  font-size: 1.45rem;
+}
+.large .tile small {
+  font-size: 0.7rem;
+}
+.large .tile span {
+  font-size: clamp(13px, 3.8vw, 18px);
+}
+.large .tile .lotus {
+  width: 46%;
+}
+@media (max-width: 350px) {
+  .large .tile strong {
+    font-size: 1.3rem;
+  }
+  .large .tile small {
+    font-size: 0.63rem;
+  }
+}
+@media (min-width: 800px) {
+  .tile {
+    min-height: 147px;
+    padding: 20px;
+  }
+  .tile strong {
+    font-size: 2.2rem;
   }
 }</style></head><body><header id="top"></header><main id="main"></main><nav id="nav"></nav><div id="toast" role="status"></div><dialog id="dlg"></dialog><script>(function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? factory(exports) :
@@ -2158,7 +2661,7 @@ header .avatar:after {
 
 }));
 
-</script><script>const icons={"house":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-house\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" />\n  <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n</svg>\n","moon-star":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-moon-star\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 5h4\" />\n  <path d=\"M20 3v4\" />\n  <path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />\n</svg>\n","history":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-history\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n  <path d=\"M12 7v5l4 2\" />\n</svg>\n","notebook-pen":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-notebook-pen\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" />\n  <path d=\"M2 6h4\" />\n  <path d=\"M2 10h4\" />\n  <path d=\"M2 14h4\" />\n  <path d=\"M2 18h4\" />\n  <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />\n</svg>\n","settings-2":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-settings-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14 17H5\" />\n  <path d=\"M19 7h-9\" />\n  <circle cx=\"17\" cy=\"17\" r=\"3\" />\n  <circle cx=\"7\" cy=\"7\" r=\"3\" />\n</svg>\n","map-pin":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-map-pin\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" />\n  <circle cx=\"12\" cy=\"10\" r=\"3\" />\n</svg>\n","sunrise":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-sunrise\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3v6\" />\n  <path d=\"M16 17a4 4 0 0 0-8 0\" />\n  <path d=\"m19.07 9.93-1.41 1.41\" />\n  <path d=\"M2 17h2\" />\n  <path d=\"M20 17h2\" />\n  <path d=\"M22 21H2\" />\n  <path d=\"m4.93 9.93 1.41 1.41\" />\n  <path d=\"m9 6 3-3 3 3\" />\n</svg>\n","sun":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-sun\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"4\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M12 20v2\" />\n  <path d=\"m4.93 4.93 1.41 1.41\" />\n  <path d=\"m17.66 17.66 1.41 1.41\" />\n  <path d=\"M2 12h2\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"m6.34 17.66-1.41 1.41\" />\n  <path d=\"m19.07 4.93-1.41 1.41\" />\n</svg>\n","sunset":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-sunset\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 9V3\" />\n  <path d=\"m15 6-3 3-3-3\" />\n  <path d=\"M16 17a4 4 0 0 0-8 0\" />\n  <path d=\"m19.07 9.93-1.41 1.41\" />\n  <path d=\"M2 17h2\" />\n  <path d=\"M20 17h2\" />\n  <path d=\"M22 21H2\" />\n  <path d=\"m4.93 9.93 1.41 1.41\" />\n</svg>\n","moon":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-moon\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />\n</svg>\n","cloud-moon":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-cloud-moon\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M13 16a3 3 0 0 1 0 6H7a5 5 0 1 1 4.9-6z\" />\n  <path d=\"M18.376 14.512a6 6 0 0 0 3.461-4.127c.148-.625-.659-.97-1.248-.714a4 4 0 0 1-5.259-5.26c.255-.589-.09-1.395-.716-1.248a6 6 0 0 0-4.594 5.36\" />\n</svg>\n","stars":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-stars\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />\n</svg>\n","check":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 6 9 17l-5-5\" />\n</svg>\n","chevron-right":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-chevron-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m9 18 6-6-6-6\" />\n</svg>\n","chevron-left":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-chevron-left\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m15 18-6-6 6-6\" />\n</svg>\n","minus":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-minus\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n</svg>\n","plus":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-plus\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />\n</svg>\n","rotate-ccw":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-rotate-ccw\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n</svg>\n","locate-fixed":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-locate-fixed\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\" />\n  <line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\" />\n  <line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" />\n  <circle cx=\"12\" cy=\"12\" r=\"7\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n</svg>\n","book-open":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-book-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 5v16\" />\n  <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />\n</svg>\n","trash-2":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-trash-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 11v6\" />\n  <path d=\"M14 11v6\" />\n  <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" />\n  <path d=\"M3 6h18\" />\n  <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />\n</svg>\n","download":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-download\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 15V3\" />\n  <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  <path d=\"m7 10 5 5 5-5\" />\n</svg>\n","upload":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-upload\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3v12\" />\n  <path d=\"m17 8-5-5-5 5\" />\n  <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n</svg>\n","shield-check":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-shield-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" />\n</svg>\n","send":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-send\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" />\n  <path d=\"M20.7 3.3 9.34 14.66\" />\n</svg>\n","user-round":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-user-round\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"8\" r=\"5\" />\n  <path d=\"M20 21a8 8 0 0 0-16 0\" />\n</svg>\n","flower-2":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-flower-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\" />\n  <circle cx=\"12\" cy=\"8\" r=\"2\" />\n  <path d=\"M12 10v12\" />\n  <path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5\" />\n  <path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5\" />\n</svg>\n","sparkles":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-sparkles\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />\n</svg>\n","clock-3":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-clock-3\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 6v6h4\" />\n</svg>\n","chart-no-axes-column":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-chart-no-axes-column\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 21v-6\" />\n  <path d=\"M12 21V3\" />\n  <path d=\"M19 21V9\" />\n</svg>\n","bed-double":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-bed-double\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8\" />\n  <path d=\"M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\" />\n  <path d=\"M12 4v6\" />\n  <path d=\"M2 18h20\" />\n</svg>\n","circle":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-circle\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n</svg>\n","circle-check":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-circle-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />\n</svg>\n","x":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />\n</svg>\n"}
+</script><script>const icons={"house":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-house\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" />\n  <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n</svg>\n","moon-star":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-moon-star\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 5h4\" />\n  <path d=\"M20 3v4\" />\n  <path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />\n</svg>\n","history":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-history\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n  <path d=\"M12 7v5l4 2\" />\n</svg>\n","notebook-pen":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-notebook-pen\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" />\n  <path d=\"M2 6h4\" />\n  <path d=\"M2 10h4\" />\n  <path d=\"M2 14h4\" />\n  <path d=\"M2 18h4\" />\n  <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />\n</svg>\n","settings-2":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-settings-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14 17H5\" />\n  <path d=\"M19 7h-9\" />\n  <circle cx=\"17\" cy=\"17\" r=\"3\" />\n  <circle cx=\"7\" cy=\"7\" r=\"3\" />\n</svg>\n","map-pin":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-map-pin\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" />\n  <circle cx=\"12\" cy=\"10\" r=\"3\" />\n</svg>\n","sunrise":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-sunrise\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3v6\" />\n  <path d=\"M16 17a4 4 0 0 0-8 0\" />\n  <path d=\"m19.07 9.93-1.41 1.41\" />\n  <path d=\"M2 17h2\" />\n  <path d=\"M20 17h2\" />\n  <path d=\"M22 21H2\" />\n  <path d=\"m4.93 9.93 1.41 1.41\" />\n  <path d=\"m9 6 3-3 3 3\" />\n</svg>\n","sun":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-sun\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"4\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M12 20v2\" />\n  <path d=\"m4.93 4.93 1.41 1.41\" />\n  <path d=\"m17.66 17.66 1.41 1.41\" />\n  <path d=\"M2 12h2\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"m6.34 17.66-1.41 1.41\" />\n  <path d=\"m19.07 4.93-1.41 1.41\" />\n</svg>\n","sunset":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-sunset\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 9V3\" />\n  <path d=\"m15 6-3 3-3-3\" />\n  <path d=\"M16 17a4 4 0 0 0-8 0\" />\n  <path d=\"m19.07 9.93-1.41 1.41\" />\n  <path d=\"M2 17h2\" />\n  <path d=\"M20 17h2\" />\n  <path d=\"M22 21H2\" />\n  <path d=\"m4.93 9.93 1.41 1.41\" />\n</svg>\n","moon":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-moon\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />\n</svg>\n","cloud-moon":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-cloud-moon\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M13 16a3 3 0 0 1 0 6H7a5 5 0 1 1 4.9-6z\" />\n  <path d=\"M18.376 14.512a6 6 0 0 0 3.461-4.127c.148-.625-.659-.97-1.248-.714a4 4 0 0 1-5.259-5.26c.255-.589-.09-1.395-.716-1.248a6 6 0 0 0-4.594 5.36\" />\n</svg>\n","stars":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-stars\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />\n</svg>\n","check":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 6 9 17l-5-5\" />\n</svg>\n","chevron-right":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-chevron-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m9 18 6-6-6-6\" />\n</svg>\n","chevron-left":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-chevron-left\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m15 18-6-6 6-6\" />\n</svg>\n","minus":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-minus\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n</svg>\n","plus":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-plus\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />\n</svg>\n","rotate-ccw":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-rotate-ccw\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n</svg>\n","locate-fixed":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-locate-fixed\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\" />\n  <line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\" />\n  <line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\" />\n  <circle cx=\"12\" cy=\"12\" r=\"7\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n</svg>\n","book-open":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-book-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 5v16\" />\n  <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />\n</svg>\n","trash-2":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-trash-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 11v6\" />\n  <path d=\"M14 11v6\" />\n  <path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" />\n  <path d=\"M3 6h18\" />\n  <path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />\n</svg>\n","download":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-download\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 15V3\" />\n  <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  <path d=\"m7 10 5 5 5-5\" />\n</svg>\n","upload":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-upload\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3v12\" />\n  <path d=\"m17 8-5-5-5 5\" />\n  <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n</svg>\n","shield-check":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-shield-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" />\n</svg>\n","send":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-send\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" />\n  <path d=\"M20.7 3.3 9.34 14.66\" />\n</svg>\n","user-round":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-user-round\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"8\" r=\"5\" />\n  <path d=\"M20 21a8 8 0 0 0-16 0\" />\n</svg>\n","flower-2":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-flower-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1\" />\n  <circle cx=\"12\" cy=\"8\" r=\"2\" />\n  <path d=\"M12 10v12\" />\n  <path d=\"M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5\" />\n  <path d=\"M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5\" />\n</svg>\n","sparkles":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-sparkles\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />\n</svg>\n","clock-3":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-clock-3\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 6v6h4\" />\n</svg>\n","chart-no-axes-column":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-chart-no-axes-column\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 21v-6\" />\n  <path d=\"M12 21V3\" />\n  <path d=\"M19 21V9\" />\n</svg>\n","bed-double":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-bed-double\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8\" />\n  <path d=\"M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\" />\n  <path d=\"M12 4v6\" />\n  <path d=\"M2 18h20\" />\n</svg>\n","circle":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-circle\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n</svg>\n","circle-check":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-circle-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />\n</svg>\n","x":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />\n</svg>\n","hand-heart":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-hand-heart\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\" />\n  <path d=\"m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95\" />\n  <path d=\"m2 15 6 6\" />\n  <path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91\" />\n</svg>","list-checks":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-list-checks\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M13 5h8\" />\n  <path d=\"M13 12h8\" />\n  <path d=\"M13 19h8\" />\n  <path d=\"m3 17 2 2 4-4\" />\n  <path d=\"m3 7 2 2 4-4\" />\n</svg>","sun-moon":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-sun-moon\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 2v2\" />\n  <path d=\"M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715\" />\n  <path d=\"M16 12a4 4 0 0 0-4-4\" />\n  <path d=\"m19 5-1.256 1.256\" />\n  <path d=\"M20 12h2\" />\n</svg>","heart":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-heart\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />\n</svg>","sprout":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-sprout\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" />\n  <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" />\n  <path d=\"M5 21h14\" />\n</svg>","heart-handshake":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-heart-handshake\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\" />\n</svg>","messages-square":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-messages-square\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\" />\n  <path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\" />\n</svg>","droplets":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-droplets\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05\" />\n  <path d=\"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\" />\n</svg>","leaf":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-leaf\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20\" />\n  <path d=\"M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13\" />\n</svg>","bell-ring":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-bell-ring\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10.268 21a2 2 0 0 0 3.464 0\" />\n  <path d=\"M22 8c0-2.3-.8-4.3-2-6\" />\n  <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\" />\n  <path d=\"M4 2C2.8 3.7 2 5.7 2 8\" />\n</svg>","settings":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-settings\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n</svg>","calendar-days":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-calendar-days\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 2v3\" />\n  <path d=\"M16 2v3\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n  <path d=\"M8 13h.01\" />\n  <path d=\"M12 13h.01\" />\n  <path d=\"M16 13h.01\" />\n  <path d=\"M8 17h.01\" />\n  <path d=\"M12 17h.01\" />\n  <path d=\"M16 17h.01\" />\n</svg>","chevron-down":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-chevron-down\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m6 9 6 6 6-6\" />\n</svg>","award":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-award\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" />\n  <circle cx=\"12\" cy=\"8\" r=\"6\" />\n</svg>","flame":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-flame\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />\n</svg>","check-check":"<!-- @license lucide-static v1.96.0 - ISC -->\n<svg\n  class=\"lucide lucide-check-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 7 17l-5-5\" />\n  <path d=\"m22 10-7.5 7.5L13 16\" />\n</svg>"};
 </script><script>let selectedDay = 0,
   weekEnd = 0;
 const labels = ["Namoz", "Tasbeh", "Odatlar", "Qazo"];
@@ -2384,6 +2887,7 @@ function tap() {
   if (s.haptic) native?.pulse?.(finished);
   bead();
   save();
+  if(finished)sparkle($("bead"));
 }
 </script><script>function cloudCard() {
   if (!native?.cloudInfo) return "";
@@ -2449,6 +2953,108 @@ function receiveCloud(raw, id, rev, mail, resolve) {
     return false;
   }
 }
+</script><script>// Stable identifiers keep old days readable when the order changes.
+const deeds = [
+  ["kind", "messages-square", "Yaxshi so‘z aytish"],
+  ["family", "heart", "Yaqinlardan hol so‘rash"],
+  ["help", "heart-handshake", "Birovga yordam berish"],
+  ["give", "hand-heart", "Sadaqa qilish"],
+  ["nature", "leaf", "Atrofni toza saqlash"],
+];
+const deedCount = (d) => deeds.filter(([id]) => d?.deeds?.[id]).length;
+function deedWeek(end = 0) {
+  const values = Array.from({ length: 7 }, (_, i) =>
+    deedCount(s.days[date(end - 6 + i)]),
+  );
+  return `<div class="deedWeek"><div class="row">${I("sprout")} Oxirgi 7 kun <b>${sum(values)} ta amal</b></div>
+    <div class="deedPlot">${values.map((v, i) => `<span><b>${v}</b><i style="--percent:${(100 * v) / deeds.length}%"></i>${weekdays[new Date(date(end - 6 + i)).getUTCDay()]}</span>`).join("")}</div></div>`;
+}
+function deedPanel() {
+  return `<div id="deeds" class="tray" ${expanded.has("deeds") ? "" : "hidden"}>
+  <section><h2>Bugungi ezgu amallar</h2>
+  ${deeds
+    .map(
+      ([
+        id,
+        icon,
+        label,
+      ]) => `<button class="row deed" id="deed-${id}" aria-pressed="${!!day.deeds[id]}" onclick="markDeed('${id}')">
+    ${I(icon)}<span>${label}</span>${I(day.deeds[id] ? "circle-check" : "circle")}</button>`,
+    )
+    .join("")}
+  ${deedWeek()}</section></div>`;
+}
+function markDeed(id) {
+  if (today !== date()) daily();
+  const was = !!day.deeds[id];
+  day.deeds[id] = !was;
+  if (!save()) {
+    day.deeds[id] = was;
+    return;
+  }
+  draw();
+  pulse(!was && deedCount(day) === deeds.length);
+  if (!was) sparkle($("deed-" + id).lastElementChild);
+}
+function orbit(count, total) {
+  return `<svg class="orbit" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><linearGradient id="arc" x2="1" y2="1"><stop stop-color="#e2ff67"/><stop offset="1" stop-color="#43edbd"/></linearGradient></defs>
+    <g transform="rotate(-90 50 50)" fill="none" stroke-width="9">
+    <circle cx="50" cy="50" r="39" stroke="#9ffecc33"/>
+    <circle cx="50" cy="50" r="39" stroke="url(#arc)" pathLength="100" stroke-dasharray="${(count / total) * 100} 100" stroke-linecap="round"/>
+    </g>
+    <path d="m32 50 12 12 24-26" fill="none" stroke="${count ? "#d8ff9c" : "#a8efdb"}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>`;
+}
+function lotus(count) {
+  return `<svg class="lotus" viewBox="-10 0 144 104" aria-hidden="true">
+    <defs>
+    <linearGradient id="petal" x2="0" y2="1"><stop stop-color="#ffeb9d"/><stop offset=".44" stop-color="#ffac68"/><stop offset="1" stop-color="#dd498a"/></linearGradient>
+    </defs>
+    ${[-72, 72, -38, 38, 0].map((angle, i) => `<path transform="rotate(${angle} 62 83)" d="M62 83Q26 55 62 14Q98 55 62 83Z" fill="url(#petal)" stroke="#ffdeb1" stroke-width="1.6" opacity="${i < count ? 1 : 0.46 + i * 0.08}"/>`).join("")}
+    <path d="M62 25Q62 51 62 80" stroke="#ffebce" opacity=".55"/>
+    <path d="M22 12Q23 21 31 22Q23 23 22 32Q21 23 13 22Q21 21 22 12M86 3Q87 10 94 11Q87 12 86 19Q85 12 78 11Q85 10 86 3" fill="#fff1b3"/>
+    <ellipse cx="62" cy="92" rx="28" ry="2" fill="#ffad8b" opacity=".35"/>
+    </svg>`;
+}
+function tile(id, title, count, total, art) {
+  return `<button class="tile" id="open-${id}" aria-controls="${id}" aria-expanded="${expanded.has(id)}" onclick="toggleFold(this)">
+    <span>${title}${I("chevron-down")}</span>
+    <strong>${count}<small> / ${total}</small></strong>${art}
+  </button>`;
+}
+function dashboard() {
+  const ids = Object.keys(s.habits);
+  const count = ids.filter((k) => day.habits[k]).length,
+    n = deedCount(day);
+  return `<div class="tiles">
+    ${tile("habits", "Kunlik odatlar", count, ids.length, orbit(count, ids.length))}
+    ${tile("deeds", "E-AMALLAR", n, deeds.length, lotus(n))}
+  </div>${habitCard()}${deedPanel()}`;
+}
+const motionAllowed = matchMedia("(prefers-reduced-motion: no-preference)");
+function pulse(goal = false) {
+  if (s.haptic) native?.pulse?.(goal);
+}
+function sparkle(el) {
+  if (!el || !motionAllowed.matches) return;
+  const rect = el.getBoundingClientRect();
+  const burst = document.createElement("div");
+  burst.className = "burst";
+  burst.setAttribute("aria-hidden", "true");
+  burst.style.left = rect.left + rect.width / 2 + "px";
+  burst.style.top = rect.top + rect.height / 2 + "px";
+  for (let j = 0; j < 10; j++) {
+    const bit = document.createElement("i");
+    const a = (j * Math.PI) / 5,
+      r = Math.min(150, rect.width * 0.5 + 26 + (j % 2) * 18);
+    bit.style.setProperty("--x", Math.cos(a) * r + "px");
+    bit.style.setProperty("--y", Math.sin(a) * r + "px");
+    burst.append(bit);
+  }
+  document.body.append(burst);
+  setTimeout(() => burst.remove(), 720);
+}
 </script><script>const expanded = new Set();
 function fold(id, title, score, content) {
   const open = expanded.has(id);
@@ -2458,10 +3064,49 @@ function fold(id, title, score, content) {
 }
 function toggleFold(button) {
   const id = button.getAttribute("aria-controls");
-  const open = $(id).hidden;
+  const open = !expanded.has(id);
+  if (open && id !== "week") {
+    const sibling = id === "habits" ? "deeds" : "habits";
+    expanded.delete(sibling);
+    $(sibling)
+      .getAnimations()
+      .forEach((a) => a.cancel());
+    $(sibling).hidden = true;
+    $("open-" + sibling).setAttribute("aria-expanded", "false");
+  }
+  const panel = $(id);
+  const height = panel.getBoundingClientRect().height;
+  panel.getAnimations().forEach((a) => a.cancel());
   if (open) expanded.add(id);
   else expanded.delete(id);
-  $(id).hidden = !open;
+  panel.hidden = false;
+  if (motionAllowed.matches) {
+    const to = open ? panel.scrollHeight : 0;
+    // Damped spring, sampled for WebViews without CSS linear() easing.
+    const frames = Array.from({ length: 25 }, (_, i) => {
+      const t = i / 24;
+      const p =
+        i === 24
+          ? 1
+          : open
+            ? 1 -
+              Math.exp(-6.6 * t) *
+                (Math.cos(8.6 * t) + 0.77 * Math.sin(8.6 * t))
+            : 1 - (1 - t) ** 3;
+      return {
+        height: height + (to - height) * p + "px",
+        opacity: open ? Math.min(1, t * 3) : 1 - t,
+        overflow: "hidden",
+      };
+    });
+    const effect = panel.animate(frames, {
+      duration: open ? 460 : 220,
+      easing: "linear",
+    });
+    effect.onfinish = () => {
+      panel.hidden = !expanded.has(id);
+    };
+  } else panel.hidden = !open;
   button.setAttribute("aria-expanded", open);
   if (s.haptic) native?.pulse?.(false);
 }
@@ -2483,25 +3128,23 @@ function habitList(input) {
 }
 function habitCard() {
   const items = Object.entries(s.habits);
-  const count = items.filter(([id]) => day.habits[id]).length;
-  return fold(
-    "habits",
-    "Kunlik odatlar",
-    count + " / " + items.length,
+  return (
+    `<div class="tray" id="habits" ${expanded.has("habits") ? "" : "hidden"}><section>` +
     `<p>Bosib turing</p>` +
-      items
-        .map(
-          ([id, label]) =>
-            `<button class="row habit ${day.habits[id] ? "accent" : ""}" aria-pressed="${!!day.habits[id]}"
+    items
+      .map(
+        ([id, label]) =>
+          `<button id="habit-${id}" class="row habit ${day.habits[id] ? "accent" : ""}" aria-pressed="${!!day.habits[id]}"
          onpointerdown="startHold(event,'${id}')" onpointerup="cancelHold()" onpointercancel="cancelHold()"
          onpointerleave="cancelHold()" oncontextmenu="event.preventDefault();habitMenu('${id}')"
          onkeydown="if(event.key==='F2')habitMenu('${id}')" onclick="if(!$('dlg').open)setHabit('${id}',!day.habits['${id}'])">
          ${esc(label)}${I(day.habits[id] ? "circle-check" : "circle")}</button>`,
-        )
-        .join("") +
-      (items.length < 7
-        ? B(I("plus") + " Odat qo‘shish", "habitMenu()", "active stretch")
-        : ""),
+      )
+      .join("") +
+    (items.length < 7
+      ? B(I("plus") + " Odat qo‘shish", "habitMenu()", "active stretch")
+      : "") +
+    "</section></div>"
   );
 }
 let hold;
@@ -2510,10 +3153,17 @@ function cancelHold() {
 }
 function startHold(event, id) {
   cancelHold();
-  if (event.isPrimary && event.button === 0)
-    hold = setTimeout(() => {
-      if (event.target.isConnected) habitMenu(id);
-    }, 520);
+  if (!event.isPrimary || event.button !== 0) return;
+  const button = event.currentTarget;
+  button.setPointerCapture(event.pointerId);
+  const x = event.clientX,
+    y = event.clientY;
+  button.onpointermove = (e) => {
+    if (Math.hypot(e.clientX - x, e.clientY - y) > 14) cancelHold();
+  };
+  hold = setTimeout(() => {
+    if (button.isConnected) habitMenu(id);
+  }, 520);
 }
 function modal(html) {
   const dlg = $("dlg");
@@ -2568,9 +3218,15 @@ function setHabit(id, value) {
   if (today !== date()) daily();
   if (!Object.prototype.hasOwnProperty.call(s.habits, id)) return;
   if ($("dlg").open) $("dlg").close();
+  const was = !!day.habits[id];
   day.habits[id] = value;
-  if (s.haptic) native?.pulse?.(value);
-  update();
+  if (!save()) {
+    day.habits[id] = was;
+    return;
+  }
+  draw();
+  pulse(value);
+  if (value && !was) sparkle($("habit-" + id)?.lastElementChild);
 }
 </script><script>let journalDay,
   journalRows,
@@ -2784,7 +3440,7 @@ function editNote(i = -1) {
   const n = journalRows[i];
   modal(
     `<form onsubmit="event.preventDefault();add(${i})"><h3>${n ? "Qaydni tahrirlash" : "Yangi qayd"} · ${dateLabel(journalDay)}</h3>
-    <select id="cat" aria-label="Toifa">${opts([...new Set(["Qayd", ...cats, esc(n?.cat || "Qayd")])], esc(n?.cat))}</select>
+    <select id="cat" aria-label="Toifa">${opts(n && !cats.includes(n.cat) ? [esc(n.cat), ...cats] : cats, esc(n?.cat))}</select>
     <textarea id="note" rows="6" required autofocus placeholder="Fikr, saboq yoki duo…">${esc(n?.text)}</textarea>
     <button class="primary stretch">Saqlash</button></form>` +
       (n ? B("O‘chirish", `add(${i},true)`, "danger stretch") : "") +
@@ -2965,15 +3621,7 @@ const legacyHabits = {
   deep_work: "Diqqat bilan ishlash",
   night_plan: "Ertangi reja va telefonsiz vaqt",
 };
-const cats = [
-  "Namoz",
-  "Quran / Podcast",
-  "Qazo",
-  "Codex",
-  "Xato",
-  "Maqsad",
-  "Duo",
-];
+const cats = ["Namoz", "Maqsad", "Duo", "Xato"];
 const cities = {
   Toshkent: [41.31, 69.28],
   Andijon: [40.78, 72.34],
@@ -3008,6 +3656,9 @@ function normalize(o) {
     if (!/^\d{4}-\d\d-\d\d$/.test(k) || !d.prayers || !d.habits) throw Error();
     const habitNames = d.habitNames ? habitList(d.habitNames) : habits;
     days[k] = {
+      deeds: Object.fromEntries(
+        deeds.map(([id]) => [id, d.deeds?.[id] === true]),
+      ),
       prayers: Object.fromEntries(
         ids.map((id) => [
           id,
@@ -3070,6 +3721,7 @@ const valid = (g) =>
   g[1] <= 74;
 const fresh = () =>
   normalize({
+    mode: 2,
     days: {},
     notes: [],
     qazo: {},
@@ -3103,6 +3755,7 @@ function daily() {
   today = date();
   rollJournal();
   day = s.days[today] ??= {
+    deeds: {},
     prayers: {},
     habits: {},
     habitNames: s.habits,
@@ -3158,6 +3811,10 @@ function mark(i, v) {
     );
   day.prayers[id] = old === v ? "" : v;
   update();
+  if (day.prayers[id] === "done") {
+    pulse(done(day) === 7);
+    if (done(day) === 7) sparkle(document.querySelector(".score"));
+  }
 }
 function update() {
   save();
@@ -3169,26 +3826,27 @@ function home() {
     col(
       `<button class="hero" onclick="go(1)"><svg preserveAspectRatio="none" viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#132844"/><stop offset=".56" stop-color="#af7b86"/><stop offset="1" stop-color="#ffbd79"/></linearGradient>
-<linearGradient id="mist"><stop stop-color="#172d4b"/><stop offset="1" stop-color="#ffecd3" stop-opacity="0"/></linearGradient>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#29215f"/><stop offset=".56" stop-color="#e37587"/><stop offset="1" stop-color="#ffbd66"/></linearGradient>
+<linearGradient id="mist"><stop stop-color="#1a2549"/><stop offset="1" stop-color="#ffecd3" stop-opacity="0"/></linearGradient>
 <g id="tower"><path d="M-7 0L-4-85H4L7 0M-6-87H6V-99L0-108L-6-99M-1-106V-115H1V-106"/><path d="M-9-87H9L5-81H-5Z"/><path stroke="#f7ce94" stroke-dasharray="2 2" stroke-width="7" d="M-5-93H6"/></g>
 <g id="dome"><path d="M-42 0V-55H42V0M-33-55V-70H33V-55M-31-70C-54-99-10-109 0-124C10-109 54-99 31-70Z"/><path d="M0-120V-135" stroke="currentColor" stroke-width="2"/><path d="M4-133a6 6 0 1 1-5-10a5 5 0 0 0 5 10" /><path stroke="#edba81" stroke-width="6" stroke-dasharray="2 5" d="M-29-62H30"/><path fill="#ffc68a" d="M-8 0V-26Q-8-35 0-40Q8-35 8-26V0"/></g>
 <path id="tree" d="M0 0Q-11-3 0-44Q11-3 0 0Z"/>
 </defs>
 <rect width="480" height="230" fill="url(#sky)"/>
-<circle cx="457" cy="57" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="182" cy="12" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="367" cy="51" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="441" cy="25" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="306" cy="45" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="298" cy="43" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="428" cy="55" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="443" cy="14" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="380" cy="22" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="399" cy="35" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="324" cy="51" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="404" cy="68" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="204" cy="64" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="258" cy="18" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="195" cy="62" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="190" cy="54" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="476" cy="27" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="362" cy="57" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="277" cy="37" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="351" cy="37" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="213" cy="51" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="252" cy="70" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="420" cy="35" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="144" cy="22" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="252" cy="50" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="145" cy="71" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="420" cy="48" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="148" cy="32" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="204" cy="60" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="163" cy="24" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="429" cy="9" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="356" cy="4" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="322" cy="21" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="430" cy="37" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="146" cy="47" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="259" cy="7" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="366" cy="73" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="236" cy="40" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="198" cy="57" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="140" cy="71" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="318" cy="94" r="69" fill="#fff3bf" opacity=".24"/><circle cx="318" cy="94" r="46" fill="#fff7cd"/>
+<circle cx="457" cy="57" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="182" cy="12" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="367" cy="51" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="441" cy="25" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="306" cy="45" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="298" cy="43" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="428" cy="55" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="443" cy="14" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="380" cy="22" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="399" cy="35" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="324" cy="51" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="404" cy="68" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="204" cy="64" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="258" cy="18" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="195" cy="62" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="190" cy="54" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="476" cy="27" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="362" cy="57" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="277" cy="37" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="351" cy="37" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="213" cy="51" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="252" cy="70" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="420" cy="35" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="144" cy="22" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="252" cy="50" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="145" cy="71" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="420" cy="48" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="148" cy="32" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="204" cy="60" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="163" cy="24" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="429" cy="9" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="356" cy="4" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="322" cy="21" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="430" cy="37" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="146" cy="47" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="259" cy="7" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="366" cy="73" r="1.25" fill="#fff4d9" opacity=".7"/><circle cx="236" cy="40" r="0.9" fill="#fff4d9" opacity=".7"/><circle cx="198" cy="57" r="0.7" fill="#fff4d9" opacity=".7"/><circle cx="140" cy="71" r="0.9" fill="#fff4d9" opacity=".7"/><defs><radialGradient id="sunGlow"><stop stop-color="#ffe3a2"/><stop offset="1" stop-color="#ff9166" stop-opacity="0"/></radialGradient></defs><circle cx="318" cy="94" r="108" fill="url(#sunGlow)"/><circle cx="318" cy="94" r="63" fill="none" stroke="#ffe5bc" opacity=".48"/><circle cx="318" cy="94" r="46" fill="#fff7cd"/>
 <path fill="#ffd8b6" opacity=".21" d="M215 69Q233 65 245 66Q263 54 280 66L320 69M370 36L404 33Q425 19 443 31L480 33V36"/>
 <path fill="#a46b75" d="M0 180L222 126 255 134 291 114 318 128 380 96 449 132 480 114V230H0"/>
 <path fill="#845c76" d="M0 190L233 146 272 154 337 121 366 133 429 97 480 86V230H0"/>
-<path fill="#514c6c" d="M0 230V160Q121 134 220 172Q293 146 370 157L480 120V230"/>
+<path fill="#565082" d="M0 230V160Q121 134 220 172Q293 146 370 157L480 120V230"/>
 <rect width="320" height="230" fill="url(#mist)"/>
 <g fill="none" stroke="#ffdfa0" stroke-linecap="round" stroke-width="2"><path d="M247 50q6-1 10 5q1-7 8-9M270 36q5 0 7 4q1-5 6-7M234 68q4 0 6 3q1-4 5-5"/></g>
 <g fill="#1e354e" color="#1e354e"><use href="#tower" transform="translate(307 196) scale(.76 1.03)"/><use href="#tower" transform="translate(446 183) scale(1.1 1.45)"/><use href="#dome" transform="translate(352 196) scale(.58)"/><use href="#dome" transform="translate(399 185) scale(.89)"/></g>
 <g fill="#10263c" color="#10263c"><use href="#dome" transform="translate(374 197) scale(.51)"/><use href="#tower" transform="translate(329 200) scale(.65 .87)"/><use href="#tree" x="285" y="198"/><use href="#tree" x="273" y="211"/><use href="#tree" transform="translate(465 178) scale(1.5)"/><use href="#tree" x="457" y="184"/><path d="M0 230Q91 209 175 214T325 186Q406 189 480 155V230Z"/></g>
 <path fill="#0b1e33" d="M80 230Q210 199 313 212T480 177V230"/>
 </svg><div id="next">${next()}</div></button>` +
+        dashboard() +
         card(
-          `Kunlik namozlar <small class="score">${done(day)} / 7</small>`,
+          `${I("moon-star")} Kunlik namozlar <small class="score">${done(day)} / 7</small>`,
           ids
             .map(
               (id, i) =>
@@ -3198,15 +3856,14 @@ function home() {
         ),
     ) +
     col(
-      habitCard() +
-        fold(
-          "week",
-          "Oxirgi 7 kun",
-          "",
-          `<div id="chart">${chart(false)}</div>`,
-        ) +
+      fold(
+        "week",
+        "Oxirgi 7 kun",
+        "",
+        `<div id="chart">${chart(false)}</div>`,
+      ) +
         card(
-          "Uyqu",
+          I("bed-double") + " Uyqu",
           `<div class="flex">${["night", "nap"].map((id, i) => `<label>${i ? "Kunduz (daqiqa)" : "Tunda (soat)"}<input type="number" min="0" max="${i ? 1440 : 24}" step="${i ? 1 : 0.1}" value="${day.sleep[id] ?? ""}" onchange="if(this.reportValidity()){day.sleep['${id}']=+this.value;save()}"></label>`).join("")}</div>`,
         ),
     )
@@ -3324,6 +3981,14 @@ function debt() {
 }
 const developer = "https://github.com/CodeX-SKY",
   repo = "Type-Chance";
+function checkRelease() {
+  $("releaseStatus").textContent = "GitHub tekshirilmoqda…";
+  native.checkUpdate();
+}
+function releaseResult(message) {
+  if ($("releaseStatus")) $("releaseStatus").textContent = message;
+  else toast(message);
+}
 function settings() {
   return (
     col(
@@ -3338,17 +4003,23 @@ ${B("Shaxsiy tahlil va tarix" + I("chevron-right"), "openHistory()", "row")}`,
         card(
           "Qo‘lda parolli zaxira",
           `<p>${native ? "Tiklash uchun parolni saqlang." : "Brauzer xotirasi shifrlanmagan."}</p>
+<div class="backupActions">
 ${native ? B(I("upload") + " Google Drive’ga yuklash", "backup(true)", "primary stretch") : ""}
 ${B(I("download") + " Zaxira olish", "backup()", "stretch")}
-${B(I("upload") + " Fayldan tiklash", "restore()", "stretch")}<input hidden style="display:none" type="file" id="file" onchange="readBackup(this.files[0])">
+${B(I("upload") + " Fayldan tiklash", "restore()", "stretch")}</div><input hidden style="display:none" type="file" id="file" onchange="readBackup(this.files[0])">
 ${B("Ma’lumotlarni o‘chirish", "clearData()", "row danger")}`,
         ),
     ) +
     col(
       card(
         "APK versiyasi",
-        `<div class="row">Type: 机会 <button id="version" onclick="versionTap()">1.3.0 · Beta 4</button></div><p>Hali nashr qilinmagan. Yangilanishlar GitHub Releases’da e’lon qilingach yangi APK’ni yuklab, mavjud ilova ustiga o‘rnating.</p><a class="active" href="${repo ? developer + "/" + repo + "/releases/latest" : developer}">${repo ? "GitHub Releases" : "Dasturchining GitHub sahifasi"} ↗</a>
-${native ? "<p>APK faylini tanlab, paket nomi, imzo va versiyani solishtiring. Keyin uni telefonning Fayllar ilovasidan oching.</p>" + B("Yangi APK’ni tekshirish", "native.checkUpdate()", "stretch primary") : ""}`,
+        `<div class="row">Type: 机会 <button id="version" onclick="versionTap()">1.3.0</button></div>
+<div class="backupActions">
+${native?.checkUpdate ? B("Yangi APK’ni tekshirish", "checkRelease()", "stretch primary") : ""}
+<p id="releaseStatus" role="status"></p>
+<a class="active" href="${developer}/${repo}/releases/latest">${native ? "GitHub Releases ↗" : "Yangi APK’ni tekshirish ↗"}</a>
+${native?.inspectFile ? B(I("shield-check") + " APK imzosini tekshirish", "native.inspectFile()", "stretch") : ""}
+</div>`,
       ) +
         card(
           "Ilova haqida",
@@ -3661,6 +4332,7 @@ function header() {
 </svg><div><h1>${["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"][d.getDay()]}</h1><small>${d.getDate()}-${"yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr".split(" ")[d.getMonth()]} · ${d.getFullYear()}</small></div></div><button aria-label="Sozlamalar" class="avatar" onclick="go(4)">${s.name ? esc(Array.from(s.name)[0].toUpperCase()) : I("user-round")}</button>`;
 }
 function draw() {
+  document.body.dataset.tab = tab;
   theme();
   header();
   $("main").innerHTML = [home, faith, debt, notes, settings, historyPage][
@@ -3693,6 +4365,7 @@ function go(i, keep = false) {
     weekEnd = 0;
   }
   if (i === 3 && tab !== 3) journalDay = today;
+  if (tab !== i) pulse();
   tab = i;
   offset = 0;
   draw();
@@ -3700,7 +4373,9 @@ function go(i, keep = false) {
   $("main")
     .getAnimations?.()
     .forEach((a) => a.cancel());
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+  if (!motionAllowed.matches)
+    $("main").animate([{ opacity: 0.65 }, { opacity: 1 }], 120);
+  else
     $("main").animate(
       [
         { opacity: 0.45, transform: "translateY(5px)" },
