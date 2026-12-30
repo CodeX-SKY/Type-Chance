@@ -24,6 +24,7 @@ public class Main extends Activity implements LocationListener {
     static final String COARSE=android.Manifest.permission.ACCESS_COARSE_LOCATION;
     WebView web;
     Cloud cloud;
+    Reports reports;
     LocationManager manager;
     Handler handler=new Handler(Looper.getMainLooper());
     String pending;
@@ -35,6 +36,7 @@ public class Main extends Activity implements LocationListener {
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
         cloud=new Cloud(this);
+        reports=new Reports(this);
         BackupProvider.clean(this,false);
         web=new WebView(this);
         setContentView(web);
@@ -74,9 +76,52 @@ public class Main extends Activity implements LocationListener {
             web.loadDataWithBaseURL(URL,html.toString("UTF-8"),"text/html","UTF-8",URL);
         }catch(IOException e){message("HTML topilmadi");}
     }
-    @Override protected void onResume(){super.onResume();cloud.resume();}
-    @Override protected void onPause(){cloud.pause();super.onPause();}
+    @Override protected void onResume(){super.onResume();cloud.resume();reports.resume();}
+    @Override protected void onPause(){reports.pause();cloud.pause();super.onPause();}
+    @Override protected void onNewIntent(Intent intent){
+        super.onNewIntent(intent);
+        if(Reminders.WEEK.equals(intent.getAction()))web.evaluateJavascript("window.openHistory?.()",null);
+    }
     public class Bridge{
+        @JavascriptInterface public boolean reportsReady(){return Reports.ready();}
+        @JavascriptInterface public boolean sharing(){return reports.enabled();}
+        @JavascriptInterface public void setSharing(boolean on,String name){handler.post(()->{reports.consent(on,name);web.evaluateJavascript("draw()",null);});}
+        @JavascriptInterface public void profileName(String name){reports.name(name);}
+        @JavascriptInterface public void admin(String pin,int ticket){reports.admin(pin,ticket);}
+        @JavascriptInterface public String archiveWrite(String rows){
+            try{return Archive.get(Main.this).write(rows);}catch(Exception e){return "";}
+        }
+        @JavascriptInterface public String archiveRead(String id){
+            try{return Archive.get(Main.this).read(id);}catch(Exception e){return "";}
+        }
+        @JavascriptInterface public void archiveFetch(String id,int request){
+            Cloud.queue.execute(()->{
+                String rows;
+                try{rows=Archive.get(Main.this).fetch(Main.this,id);}catch(Exception e){rows="";}
+                String script="archiveResult("+request+","+JSONObject.quote(rows)+")";
+                handler.post(()->{if(!isDestroyed())web.evaluateJavascript(script,null);});
+            });
+        }
+        @JavascriptInterface public void archiveDelete(String id){
+            try{Archive.get(Main.this).delete(id);}catch(Exception ignored){}
+        }
+        @JavascriptInterface public boolean openWeekly(){
+            boolean weekly=Reminders.WEEK.equals(getIntent().getAction());
+            if(weekly)getIntent().setAction(Intent.ACTION_MAIN);
+            return weekly;
+        }
+        @JavascriptInterface public boolean reminders(){return Reminders.enabled(Main.this);}
+        @JavascriptInterface public void setReminders(boolean on){
+            Reminders.enable(Main.this,on);
+            if(on&&!Reminders.allowed(Main.this))handler.post(()->{
+                if(Build.VERSION.SDK_INT>=33)requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},5);
+                else{Reminders.enable(Main.this,false);message("Android sozlamalarida bildirishnomalarni yoqing.");web.evaluateJavascript("draw()",null);}
+            });
+        }
+        @JavascriptInterface public void schedule(String table){
+            Reminders.prefs(Main.this).edit().putString("table",table).apply();
+            Reminders.schedule(Main.this);
+        }
         @JavascriptInterface public String read(){return Vault.read(Main.this);}
         @JavascriptInterface public boolean store(String data){
             synchronized(Cloud.lock){
@@ -90,6 +135,7 @@ public class Main extends Activity implements LocationListener {
         @JavascriptInterface public void signOut(){cloud.disconnect();}
         @JavascriptInterface public boolean clearProfile(){
             synchronized(Cloud.lock){
+                reports.consent(false,"");
                 cloud.disconnect();
                 return cloud.prefs.edit().remove("state").remove("owner")
                     .putLong("revision",cloud.prefs.getLong("revision",0)+1).commit();
@@ -120,7 +166,7 @@ public class Main extends Activity implements LocationListener {
                     .setPackage("com.google.android.apps.docs")
                     .putExtra(Intent.EXTRA_STREAM,uri)
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                send.setClipData(ClipData.newRawUri("Type",uri));
+                send.setClipData(ClipData.newRawUri("Deeds",uri));
                 runOnUiThread(()->{
                     try{startActivity(send);}
                     catch(Exception e){
@@ -131,7 +177,17 @@ public class Main extends Activity implements LocationListener {
             }catch(Exception e){message("Drive uchun zaxira tayyorlanmadi.");}
         }
         @JavascriptInterface public void importFile(){runOnUiThread(()->pick(null));}
-        @JavascriptInterface public void checkUpdate(){
+        private boolean checking;
+        @JavascriptInterface public synchronized void checkUpdate(){
+            if(checking)return;
+            checking=true;
+            new Thread(()->{
+                String result=Releases.latest();
+                synchronized(Bridge.this){checking=false;}
+                handler.post(()->{if(!isDestroyed())web.evaluateJavascript("releaseResult("+JSONObject.quote(result)+")",null);});
+            }).start();
+        }
+        @JavascriptInterface public void inspectFile(){
             runOnUiThread(()->{
                 try{startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT)
                     .addCategory(Intent.CATEGORY_OPENABLE).setType("application/vnd.android.package-archive"),4);}
@@ -168,7 +224,7 @@ public class Main extends Activity implements LocationListener {
         Intent intent=new Intent(data==null?Intent.ACTION_OPEN_DOCUMENT:Intent.ACTION_CREATE_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType(data==null?"*/*":"application/json");
-        if(data!=null)intent.putExtra(Intent.EXTRA_TITLE,"Type-"+System.currentTimeMillis()+".json");
+        if(data!=null)intent.putExtra(Intent.EXTRA_TITLE,"Deeds-"+System.currentTimeMillis()+".json");
         try{startActivityForResult(intent,data==null?2:1);}
         catch(Exception e){pending=null;message("Fayl tanlagich topilmadi");}
     }
@@ -218,7 +274,14 @@ public class Main extends Activity implements LocationListener {
             handler.postDelayed(timeout,30000);
         }catch(Exception e){finishGPS(null);}
     }
-    @Override public void onRequestPermissionsResult(int c,String[] permissions,int[] grants){if(c==3)gps(false);}
+    @Override public void onRequestPermissionsResult(int c,String[] permissions,int[] grants){
+        if(c==3)gps(false);
+        if(c==5){
+            Reminders.enable(this,Reminders.allowed(this));
+            if(!Reminders.allowed(this))message("Android sozlamalarida bildirishnomalarni yoqing.");
+            web.evaluateJavascript("draw()",null);
+        }
+    }
     void finishGPS(Location loc){
         if(!seeking)return;
         seeking=false;handler.removeCallbacks(timeout);
@@ -230,12 +293,12 @@ public class Main extends Activity implements LocationListener {
     public void onProviderDisabled(String p){finishGPS(null);}
     public void onStatusChanged(String p,int s,Bundle b){}
     @Override public void onBackPressed(){
-        web.evaluateJavascript("typeof tab==='number' && tab!==0 ? (go(0),true):false",v->{if(!"true".equals(v))moveTaskToBack(true);});
+        web.evaluateJavascript("document.querySelector('dialog[open]') ? (document.querySelector('dialog').close(),true) : typeof tab==='number' && tab!==0 ? (go(0),true):false",v->{if(!"true".equals(v))moveTaskToBack(true);});
     }
     @Override protected void onDestroy(){
         handler.removeCallbacks(timeout);
         if(manager!=null&&seeking)manager.removeUpdates(this);
-        cloud.closed=true;cloud.ui.removeCallbacksAndMessages(null);
+        handler.removeCallbacksAndMessages(null);cloud.closed=true;cloud.ui.removeCallbacksAndMessages(null);
         web.destroy();super.onDestroy();
     }
 }

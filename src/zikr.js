@@ -84,4 +84,5 @@ function tap() {
   if (s.haptic) native?.pulse?.(finished);
   bead();
   save();
+  if(finished)sparkle($("bead"));
 }

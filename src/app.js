@@ -20,7 +20,7 @@ const names = ["Bomdod", "Peshin", "Asr", "Shom", "Xufton", "Vitr", "Tahajjud"],
     "stars",
     "sparkles",
   ];
-const habits = {
+const legacyHabits = {
   codex_am: "Codex → English → Codex",
   podcast_quran: "Podkast yoki Qur’on tinglash",
   qazo_goal: "Qazo namoz o‘qish",
@@ -29,15 +29,7 @@ const habits = {
   deep_work: "Diqqat bilan ishlash",
   night_plan: "Ertangi reja va telefonsiz vaqt",
 };
-const cats = [
-  "Namoz",
-  "Quran / Podcast",
-  "Qazo",
-  "Codex",
-  "Xato",
-  "Maqsad",
-  "Duo",
-];
+const cats = ["Namoz", "Maqsad", "Duo", "Xato"];
 const cities = {
   Toshkent: [41.31, 69.28],
   Andijon: [40.78, 72.34],
@@ -66,18 +58,24 @@ function normalize(o) {
   if (!o || !o.days || !Array.isArray(o.notes) || !o.qazo || !o.tasbeh)
     throw Error();
   const num = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : 0);
+  const habits = habitList(o.habits || legacyHabits);
   const days = {};
   for (const [k, d] of Object.entries(o.days)) {
     if (!/^\d{4}-\d\d-\d\d$/.test(k) || !d.prayers || !d.habits) throw Error();
+    const habitNames = d.habitNames ? habitList(d.habitNames) : habits;
     days[k] = {
+      deeds: Object.fromEntries(
+        deeds.map(([id]) => [id, d.deeds?.[id] === true]),
+      ),
       prayers: Object.fromEntries(
         ids.map((id) => [
           id,
           ["done", "miss", "qazo"].includes(d.prayers[id]) ? d.prayers[id] : "",
         ]),
       ),
+      habitNames,
       habits: Object.fromEntries(
-        Object.keys(habits).map((id) => [id, !!d.habits[id]]),
+        Object.keys(habitNames).map((id) => [id, !!d.habits[id]]),
       ),
       sleep: {
         night: d.sleep?.night == null ? undefined : +d.sleep.night || 0,
@@ -92,10 +90,12 @@ function normalize(o) {
   }
   return {
     days,
+    habits,
+    archive: archiveIndex(o.archive),
     notes: o.notes.map((n) => ({
       text: String(n.text),
-      date: String(n.date),
-      cat: String(n.cat),
+      date: noteDate(n.date),
+      cat: String(n.cat || "Qayd"),
     })),
     qazo: Object.fromEntries(
       ids.slice(0, 6).map((id) => [id, num(o.qazo[id])]),
@@ -127,7 +127,18 @@ const valid = (g) =>
   g[0] <= 46 &&
   g[1] >= 55 &&
   g[1] <= 74;
-const fresh = () => normalize({ days: {}, notes: [], qazo: {}, tasbeh: {} });
+const fresh = () =>
+  normalize({
+    mode: 2,
+    days: {},
+    notes: [],
+    qazo: {},
+    tasbeh: {},
+    habits: {
+      deep_work: legacyHabits.deep_work,
+      night_plan: legacyHabits.night_plan,
+    },
+  });
 function toast(t) {
   $("toast").textContent = t;
   clearTimeout(timer);
@@ -150,9 +161,12 @@ const uz = (n = 0) =>
   date = (n) => uz(n).slice(0, 10);
 function daily() {
   today = date();
+  rollJournal();
   day = s.days[today] ??= {
+    deeds: {},
     prayers: {},
     habits: {},
+    habitNames: s.habits,
     sleep: {},
     reflection: "",
     rounds: 0,
@@ -205,23 +219,23 @@ function mark(i, v) {
     );
   day.prayers[id] = old === v ? "" : v;
   update();
+  if (day.prayers[id] === "done") {
+    pulse(done(day) === 7);
+    if (done(day) === 7) sparkle(document.querySelector(".score"));
+  }
 }
 function update() {
   save();
   draw();
-}
-function toggle(id) {
-  if (today !== date()) daily();
-  day.habits[id] = !day.habits[id];
-  update();
 }
 function home() {
   let a = times();
   return (
     col(
       `<button class="hero" onclick="go(1)">SCENE<div id="next">${next()}</div></button>` +
+        dashboard() +
         card(
-          `Kunlik namozlar <small class="score">${done(day)} / 7</small>`,
+          `${I("moon-star")} Kunlik namozlar <small class="score">${done(day)} / 7</small>`,
           ids
             .map(
               (id, i) =>
@@ -231,21 +245,14 @@ function home() {
         ),
     ) +
     col(
-      `<section id="chart">${chart(false)}</section>` +
+      fold(
+        "week",
+        "Oxirgi 7 kun",
+        "",
+        `<div id="chart">${chart(false)}</div>`,
+      ) +
         card(
-          `Kunlik odatlar <small>${Object.values(day.habits).filter(Boolean).length} / 7</small>`,
-          Object.entries(habits)
-            .map(([id, n]) =>
-              B(
-                n + I(day.habits[id] ? "circle-check" : "circle"),
-                `toggle('${id}')`,
-                "row " + (day.habits[id] ? "accent" : ""),
-              ),
-            )
-            .join(""),
-        ) +
-        card(
-          "Uyqu",
+          I("bed-double") + " Uyqu",
           `<div class="flex">${["night", "nap"].map((id, i) => `<label>${i ? "Kunduz (daqiqa)" : "Tunda (soat)"}<input type="number" min="0" max="${i ? 1440 : 24}" step="${i ? 1 : 0.1}" value="${day.sleep[id] ?? ""}" onchange="if(this.reportValidity()){day.sleep['${id}']=+this.value;save()}"></label>`).join("")}</div>`,
         ),
     )
@@ -285,8 +292,8 @@ function faith() {
           `<div class="flex"><select aria-label="Shahar" onchange="if(this.value in cities){s.city=this.value;s.gps=null;update()}">${opts(s.gps ? [place(), ...Object.keys(cities)] : Object.keys(cities), place())}</select>${B(I("locate-fixed") + " GPS", "locate()", "active")}</div>
 <div class="flex between">${B(I("chevron-left"), "offset--;draw()")}${B(offset === 0 ? "Bugun · " + dateLabel(today) : dateLabel(date(offset)) + " " + date(offset).slice(0, 4), "offset=0;draw()")}${B(I("chevron-right"), "offset++;draw()")}</div>
 ${[0, 5, 1, 2, 3, 4].map((i) => `<div class="row"><div class="flex">${I(i === 5 ? "sunrise" : symbols[i])}${i === 5 ? "Quyosh chiqishi" : names[i]}</div><b>${a[i]}</b></div>`).join("")}
-<p>Taxminiy vaqtlar · UTC+5. Adhan, Karachi (18°/18°), hanafiy asr. Rasmiy taqvimdan farq qilishi mumkin.</p>
-<a href="https://t.me/fatvouz_taqvim_bot">Fatvo markazi taqvimi ↗</a><p>GPS bir marta aniqlanadi. Safarda qayta bosing. Shahar tanlansa koordinatalar o‘chadi.</p>`,
+<p>Rasmiy vaqtdan farq qilishi mumkin</p>
+<a href="https://t.me/fatvouz_taqvim_bot">Fatvo markazi taqvimi ↗</a>`,
         ),
     ) +
     col(
@@ -361,81 +368,51 @@ function debt() {
     )
   );
 }
-function notes() {
-  return (
-    col(
-      card(
-        "Shaxsiy qoidalar",
-        `<p>Reality → Truth → Logic → Values → Execution</p><label>Bugungi ishlarim kelajakdagi o‘zimni kuchaytiryaptimi?<textarea oninput="day.reflection=this.value;save()" placeholder="Bugungi xulosa…">${esc(day.reflection)}</textarea></label>`,
-      ) +
-        card(
-          "Yangi yozuv",
-          `<select id="cat">${opts(cats)}</select><textarea id="note" placeholder="Fikr, saboq yoki duo…"></textarea>${B("Saqlash", "add()", "stretch primary")}`,
-        ),
-    ) +
-    col(
-      card(
-        "Kundalik",
-        `<input id="search" type="search" placeholder="Qidirish…" oninput="filterNotes()"><select id="filter" onchange="filterNotes()">${opts(["Hammasi", ...cats])}</select><div id="list"></div>`,
-      ),
-    )
-  );
-}
-function add() {
-  let text = $("note").value.trim();
-  if (!text) return toast("Matn kiriting");
-  s.notes.unshift({ text, cat: $("cat").value, date: today });
-  update();
-}
-function removeNote(i) {
-  if (confirm("Yozuv o‘chirilsinmi?")) {
-    s.notes.splice(i, 1);
-    save();
-    filterNotes();
-  }
-}
-function filterNotes() {
-  $("list").innerHTML =
-    s.notes
-      .map((n, i) =>
-        (!$("filter").selectedIndex || $("filter").value === n.cat) &&
-        (n.text + n.cat).toLowerCase().includes($("search").value.toLowerCase())
-          ? `<div class="row"><article><small>${esc(n.cat)} · ${esc(n.date)}</small><br>${esc(n.text)}</article>${B(I("trash-2"), `removeNote(${i})`, "danger")}</div>`
-          : "",
-      )
-      .join("") || "<p>Yozuv topilmadi.</p>";
-}
 const developer = "https://github.com/CodeX-SKY",
   repo = "Type-Chance";
+function checkRelease() {
+  $("releaseStatus").textContent = "GitHub tekshirilmoqda…";
+  native.checkUpdate();
+}
+function releaseResult(message) {
+  if ($("releaseStatus")) $("releaseStatus").textContent = message;
+  else toast(message);
+}
 function settings() {
   return (
     col(
       cloudCard() +
+        deviceSettings() +
         card(
           "Sozlamalar",
-          `<label>Profil nomi<input maxlength="30" value="${esc(s.name)}" placeholder="Ismingiz" onchange="s.name=this.value.trim();save();header()"></label><p>Ko‘rinish</p>${group(["Tizim", "Yorug‘", "Tungi"], s.mode, "mode")}<p>Matn o‘lchami</p>${group(["Kichik", "Oddiy", "Yirik", "XL"], s.size, "size")}${B("Keng satr oralig‘i" + I(s.roomy ? "circle-check" : "circle"), "s.roomy=!s.roomy;update()", "row")}
-${native ? B("Tasbeh tebranishi" + I(s.haptic ? "circle-check" : "circle"), "s.haptic=!s.haptic;update()", "row") : ""}
+          `<label>Profil nomi<input maxlength="30" value="${esc(s.name)}" placeholder="Ismingiz" onchange="s.name=this.value.trim();save();header();native?.profileName?.(s.name)"></label><p>Ko‘rinish</p>${group(["Tizim", "Yorug‘", "Tungi"], s.mode, "mode")}<p>Matn o‘lchami</p>${group(["Kichik", "Oddiy", "Yirik", "XL"], s.size, "size")}${B("Keng satr oralig‘i" + I(s.roomy ? "circle-check" : "circle"), "s.roomy=!s.roomy;update()", "row")}
+${native ? B("Tebranish" + I(s.haptic ? "circle-check" : "circle"), "s.haptic=!s.haptic;update()", "row") : ""}
 ${B("Shaxsiy tahlil va tarix" + I("chevron-right"), "openHistory()", "row")}`,
         ) +
         card(
           "Qo‘lda parolli zaxira",
-          `<p>${native ? "Yozuvlar qurilmada Android Keystore va AES-GCM bilan shifrlanadi. Ilovani o‘chirishdan avval zaxira oling." : "Brauzer xotirasidagi yozuvlar ochiq saqlanadi. Shifrlangan saqlash uchun APK’dan foydalaning."}</p>
-<p>Parolli fayl barcha sanalar, zikrlar, yozuvlar, qazo, joylashuv va sozlamalarni o‘z ichiga oladi.</p>
-${native ? B(I("upload") + " Google Drive’ga yuklash", "backup(true)", "primary stretch") + "<p>Drive ilovasida Google hisobingizga kiring yoki hisobni tanlang. Papkani tanlab saqlashni tasdiqlang. Internet kerak.</p>" : ""}
-${B(I("download") + " Zaxira olish", "backup()", "stretch")}<p>Faylni qurilmada saqlang. Tiklash uchun telefondan yoki Drive’dan JSON faylini tanlang.</p>
-${B(I("upload") + " Fayldan tiklash", "restore()", "stretch")}<input hidden style="display:none" type="file" id="file" onchange="readBackup(this.files[0])">
+          `<p>${native ? "Tiklash uchun parolni saqlang." : "Brauzer xotirasi shifrlanmagan."}</p>
+<div class="backupActions">
+${native ? B(I("upload") + " Google Drive’ga yuklash", "backup(true)", "primary stretch") : ""}
+${B(I("download") + " Zaxira olish", "backup()", "stretch")}
+${B(I("upload") + " Fayldan tiklash", "restore()", "stretch")}</div><input hidden style="display:none" type="file" id="file" onchange="readBackup(this.files[0])">
 ${B("Ma’lumotlarni o‘chirish", "clearData()", "row danger")}`,
         ),
     ) +
     col(
       card(
         "APK versiyasi",
-        `<div class="row">Type: 机会 <b>1.2.1 · Beta 3</b></div><p>Hali nashr qilinmagan. Yangilanishlar GitHub Releases’da e’lon qilingach yangi APK’ni yuklab, mavjud ilova ustiga o‘rnating.</p><a class="active" href="${repo ? developer + "/" + repo + "/releases/latest" : developer}">${repo ? "GitHub Releases" : "Dasturchining GitHub sahifasi"} ↗</a>
-${native ? "<p>APK faylini tanlab, paket nomi, imzo va versiyani solishtiring. Keyin uni telefonning Fayllar ilovasidan oching.</p>" + B("Yangi APK’ni tekshirish", "native.checkUpdate()", "stretch primary") : ""}`,
+        `<div class="row">Deeds <button id="version" onclick="versionTap()">1.3.1</button></div>
+<div class="backupActions">
+${native?.checkUpdate ? B("Yangi APK’ni tekshirish", "checkRelease()", "stretch primary") : ""}
+<p id="releaseStatus" role="status"></p>
+<a class="active" href="${developer}/${repo}/releases/latest">${native ? "GitHub Releases ↗" : "Yangi APK’ni tekshirish ↗"}</a>
+${native?.inspectFile ? B(I("shield-check") + " APK imzosini tekshirish", "native.inspectFile()", "stretch") : ""}
+</div>`,
       ) +
         card(
           "Ilova haqida",
-          `<p>Type: 机会 — namozlarni belgilash, zikr qilish va kunlik odatlarni kuzatish uchun shaxsiy kundalik. 机会 so‘zi “imkoniyat” degan ma’noni anglatadi.</p>
+          `<p>Deeds — namozlarni belgilash, zikr qilish va kunlik odatlarni kuzatish uchun shaxsiy kundalik.</p>
 <a class="row" href="${developer}">Dasturchi <b>CodeX-SKY ↗</b></a><a class="row" href="https://t.me/abu4x">Telegram orqali yordam <b>@abu4x ↗</b></a>
 <p>© 2026 CodeX-SKY. Barcha huquqlar himoyalangan. Uchinchi tomon komponentlari o‘z litsenziyalariga muvofiq ishlatiladi.</p><details><summary>Kutubxonalar va shriftlar litsenziyalari</summary><article>LICENSES</article></details>`,
         ),
@@ -451,6 +428,8 @@ function clearData() {
   ) {
     if (native?.clearProfile && !native.clearProfile())
       return toast("Profilni tozalab bo‘lmadi.");
+    resetDevice();
+    forgetJournal();
     s = fresh();
     native?.clearExports?.();
     daily();
@@ -483,6 +462,7 @@ function header() {
     `<div class="brandline">APP_MARK<div><h1>${["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"][d.getDay()]}</h1><small>${d.getDate()}-${"yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr".split(" ")[d.getMonth()]} · ${d.getFullYear()}</small></div></div><button aria-label="Sozlamalar" class="avatar" onclick="go(4)">${s.name ? esc(Array.from(s.name)[0].toUpperCase()) : I("user-round")}</button>`;
 }
 function draw() {
+  document.body.dataset.tab = tab;
   theme();
   header();
   $("main").innerHTML = [home, faith, debt, notes, settings, historyPage][
@@ -506,13 +486,16 @@ function draw() {
     )
     .join("");
   if (tab === 1) bead();
-  if (tab === 3) filterNotes();
+  if (tab === 3) showJournal();
+  refreshReminders();
 }
 function go(i, keep = false) {
   if (!keep) {
     selectedDay = 0;
     weekEnd = 0;
   }
+  if (i === 3 && tab !== 3) journalDay = today;
+  if (tab !== i) pulse();
   tab = i;
   offset = 0;
   draw();
@@ -520,7 +503,9 @@ function go(i, keep = false) {
   $("main")
     .getAnimations?.()
     .forEach((a) => a.cancel());
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+  if (!motionAllowed.matches)
+    $("main").animate([{ opacity: 0.65 }, { opacity: 1 }], 120);
+  else
     $("main").animate(
       [
         { opacity: 0.45, transform: "translateY(5px)" },
@@ -531,7 +516,10 @@ function go(i, keep = false) {
 }
 function tick() {
   if (today !== date()) {
+    if ($("dlg").open) return;
+    const wasToday = journalDay === today;
     daily();
+    if (wasToday) journalDay = today;
     draw();
   } else if ($("next")) $("next").innerHTML = next();
 }
@@ -541,6 +529,7 @@ function password(create) {
     dlg.innerHTML = `<form method="dialog"><h3>Zaxira paroli</h3><p>${create ? "Kamida 10 belgi kiriting. Parolni tiklab bo‘lmaydi." : "Faylni ochish uchun parolni kiriting."}</p><input id="pass" type="password" required minlength="10">${create ? '<input type="password" placeholder="Parolni takrorlang" required id="again">' : ""}<div class="flex"><button type="button" onclick="$('dlg').close('cancel')">Bekor qilish</button><button class="primary" value="ok">Davom etish</button></div></form>`;
     dlg.returnValue = "";
     dlg.onclose = () => {
+      dlg.onclose = null;
       let p = $("pass").value;
       if (create && dlg.returnValue === "ok" && p !== $("again").value) {
         toast("Parollar mos emas");
@@ -586,7 +575,7 @@ async function backup(drive = false) {
       cipher = await crypto.subtle.encrypt(
         { name: "AES-GCM", iv },
         await derive(p, salt),
-        enc.encode(JSON.stringify(s)),
+        enc.encode(JSON.stringify(await fullJournal())),
       ),
       data = JSON.stringify({
         type: 1,
@@ -600,11 +589,11 @@ async function backup(drive = false) {
     a.href = URL.createObjectURL(
       new Blob([data], { type: "application/json" }),
     );
-    a.download = "Type-" + today + ".json";
+    a.download = "Deeds-" + today + ".json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   } catch {
-    toast("Zaxira olinmadi");
+    toast("Zaxira olinmadi. Arxiv uchun Drive ulanishini tekshiring.");
   }
 }
 function restore() {
@@ -635,6 +624,7 @@ async function loadBackup(raw) {
         ),
       );
     }
+    if (Object.keys(o.archive || {}).length) throw Error();
     let clean = normalize(o);
     if (
       confirm("Hozirgi ma’lumotlar fayldagi yozuvlar bilan almashtirilsinmi?")
@@ -642,7 +632,10 @@ async function loadBackup(raw) {
       let old = s;
       s = clean;
       if (!save()) s = old;
-      else toast("Tiklandi");
+      else {
+        forgetJournal(old);
+        toast("Tiklandi");
+      }
       daily();
       draw();
     }
@@ -658,6 +651,7 @@ try {
   daily();
   draw();
   if (!native && raw && save()) localStorage.removeItem(legacy);
+  deviceReady();
   setInterval(tick, 15000);
   document.addEventListener("visibilitychange", tick);
 } catch (e) {

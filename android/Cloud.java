@@ -107,8 +107,9 @@ final class Cloud {
                     if(!ok){disconnect();report("Profilni saqlab bo‘lmadi.");return;}
                 }
                 if(swap){
+                    app.reports.consent(false,"");
                     app.recreate();
-                }else start(token,null,null);
+                }else {app.reports.flush();start(token,null,null);}
             }).setNegativeButton("Bekor qilish",(d,w)->report("Ulanmadi.")).show();
     }
     void disconnect(){
@@ -118,6 +119,8 @@ final class Cloud {
         }
         app.getSystemService(JobScheduler.class).cancel(JOB);
         ui.removeCallbacks(delayed);
+        app.reports.prefs.edit().remove("google").apply();
+        app.reports.flush();
         report("Ulanish uzildi. Drive’dagi nusxa saqlanadi.");
     }
     final Runnable delayed=()->start(null,null,null);
@@ -174,7 +177,7 @@ final class Cloud {
             raw=Vault.read(c);
         }
         if(raw.isEmpty()||raw.equals("!"))throw new java.io.IOException();
-        String id=drive.publish(v,raw);
+        String id=drive.publish(v,Archive.get(c).publish(raw,drive,mail));
         ack(p,mail,rev,id);
         drive.prune(v);
         return true;
@@ -211,12 +214,14 @@ final class Cloud {
                     else ui.post(this::changed);
                 }else{
                     String id=choice==null?heads.get(0):choice;
-                    String raw=drive.download(id);
+                    String raw=Archive.get(app).restore(drive.download(id),mail);
                     ui.post(()->{
-                        if(!foreground||closed||!mail.equals(email())||rev!=prefs.getLong("revision",0)){changed();return;}
+                        if(!foreground||closed||!mail.equals(email())||rev!=prefs.getLong("revision",0)){queue.execute(()->Archive.get(app).discard(raw));changed();return;}
                         resolving=heads;
                         app.web.evaluateJavascript("window.receiveCloud?.("+JSONObject.quote(raw)+","+JSONObject.quote(id)+","+rev+","+
-                           JSONObject.quote(mail)+","+(heads.size()>1)+")",null);
+                           JSONObject.quote(mail)+","+(heads.size()>1)+")",result->{
+                            if("false".equals(result))queue.execute(()->Archive.get(app).discard(raw));
+                        });
                     });
                 }
             }catch(SecurityException|ExecutionException e){report("Google orqali qayta kiring.");}

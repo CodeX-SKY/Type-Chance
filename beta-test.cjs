@@ -125,7 +125,7 @@ const fs = require("node:fs");
         assert.equal(width, w, "overflow " + i + " at " + w);
       }
     }
-    fs.mkdirSync("preview", { recursive: true });
+    fs.mkdirSync(".build/preview", { recursive: true });
     await p.setViewportSize({ width: 390, height: 844 });
     await p.evaluate(() => {
       s = fresh();
@@ -144,7 +144,7 @@ const fs = require("node:fs");
       s.tasbeh.count = 19;
       s.metric = 1;
       day.dhikr = [19, 20, 33, 0, 0];
-      day.habits = { cold_shower: true, deep_work: true };
+      day.habits = { night_plan: true, deep_work: true };
     });
     for (let [i, name] of [
       "bugun",
@@ -160,7 +160,7 @@ const fs = require("node:fs");
         if (i === 1) $("tasbeh").scrollIntoView();
       }, i);
       await p.waitForTimeout(370);
-      await p.screenshot({ path: "preview/" + name + ".png" });
+      await p.screenshot({ path: ".build/preview/" + name + ".png" });
     }
     assert.deepEqual(errors, []);
     console.log("Beta checks OK");

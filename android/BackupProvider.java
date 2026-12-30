@@ -52,7 +52,7 @@ public final class BackupProvider extends ContentProvider {
         MatrixCursor result=new MatrixCursor(projection);
         MatrixCursor.RowBuilder row=result.newRow();
         for(String col:projection){
-            if(OpenableColumns.DISPLAY_NAME.equals(col))row.add("Type-"+f.lastModified()+".json");
+            if(OpenableColumns.DISPLAY_NAME.equals(col))row.add("Deeds-"+f.lastModified()+".json");
             else if(OpenableColumns.SIZE.equals(col))row.add(f.length());
             else row.add(null);
         }

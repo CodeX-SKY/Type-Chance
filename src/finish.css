@@ -544,6 +544,101 @@ body.large .score {
     transform: scaleY(0.2);
   }
 }
+.fold > h2 {
+  margin: 0;
+}
+.fold h2 button {
+  width: 100%;
+  padding: 0;
+  background: none;
+  text-align: left;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.fold h2 small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.fold [aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.fold [aria-expanded="true"] {
+  margin-bottom: 12px;
+}
+.habit {
+  user-select: none;
+  -webkit-user-select: none;
+  overflow-wrap: anywhere;
+}
+#dlg {
+  width: min(90vw, 390px);
+  padding: 22px;
+}
+#dlg .stretch {
+  margin-top: 9px;
+}
+#adminStatus {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.weekNotes b {
+  white-space: nowrap;
+  color: var(--green);
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.strip button {
+  flex-direction: column;
+  padding: 9px 0;
+  gap: 4px;
+}
+.strip span {
+  font-size: 0.68rem;
+  opacity: 0.85;
+}
+.strip i {
+  width: 5px;
+  height: 5px;
+  border-radius: 100%;
+}
+.strip i.filled {
+  background: currentColor;
+}
+.journal input {
+  min-width: 0;
+  appearance: none;
+  flex: 1;
+}
+.backupActions { display:grid; gap:12px; margin:14px 0; }
+#releaseStatus:empty { display:none; }
+#releaseStatus { margin:0; }
+.entry {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+.entry .flex {
+  margin-bottom: 8px;
+}
+.entry button {
+  background: var(--soft);
+  color: var(--green);
+}
+.empty {
+  text-align: center;
+  padding: 18px 0;
+}
+.empty svg.lucide {
+  width: 40px;
+  height: 40px;
+  color: var(--green);
+}
+.empty button {
+  margin: 16px auto 0;
+}
 .brandline {
   display: flex;
   align-items: center;

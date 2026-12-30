@@ -36,6 +36,7 @@ const { chromium } = require("./.build/node_modules/playwright-core"),
       go(1);
       for (let i = 0; i < 33; i++) tap();
       go(3);
+      editNote();
       $("note").value = "<img src=x> test";
       add();
       go(4);

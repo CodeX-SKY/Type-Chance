@@ -80,7 +80,7 @@ function chart(full) {
   let vals = days.map((k) => activity(s.days[k])[m]),
     max = Math.max(...vals, [7, 1, 7, 1][m]);
   let stats = ["ta namoz", "ta zikr", "ta odat", "ta qazo o‘qildi"];
-  return `<div class="between flex"><h2>${full ? "Haftalik tahlil" : "Oxirgi 7 kun"}</h2>${full ? "" : B("Batafsil " + I("chevron-right"), "go(5)", "link")}</div>
+  return `<div class="between flex"><h2>${full ? "Haftalik tahlil" : labels[m]}</h2>${full ? "" : B("Batafsil " + I("chevron-right"), "go(5)", "link")}</div>
 ${full ? `<div class="weekNav">${B(I("chevron-left"), "shiftWeek(-7)")}<b>${dateLabel(days[0])} – ${dateLabel(days[6])}</b><button aria-label="Keyingi hafta" onclick="shiftWeek(7)" ${end === 0 ? "disabled" : ""}>${I("chevron-right")}</button></div>` : ""}
 ${group(labels, m, "selectMetric")}
 <div class="chartTop"><div><strong>${sum(vals)}</strong> ${stats[m]}</div><small>${vals.filter(Boolean).length} faol kun</small></div>
@@ -91,6 +91,7 @@ ${group(labels, m, "selectMetric")}
       return `<button aria-label="${dateLabel(k)}, ${vals[i]} ${stats[m]}" class="${focusDay ? "focusDay" : ""}" onclick="${full ? "selectDay(" + delta + ")" : "openHistory(" + delta + ")"}"><strong>${vals[i] || "–"}</strong><i><u style="height:${vals[i] ? Math.max(5, (vals[i] * 100) / max) : 0}%"></u></i><span>${weekdays[new Date(k + "T12:00:00").getDay()]}</span><b>${+k.slice(8)}</b></button>`;
     })
     .join("")}</div>
+${full ? `<div class="row weekNotes">Ushbu haftada yozilgan qaydlar <b>${sum(days.map(noteCount))} ta</b></div>` : ""}
 ${comparison(vals, end, m)}<p class="hint">${["Vitr va tahajjud ham hisobga olinadi.", "Har bosish saqlanadi, davra tugamasa ham.", "Bajarilgan odatlar sanaladi.", "Faqat «−» orqali o‘qilgan qazolar sanaladi."][m]}</p>`;
 }
 function openHistory(n = 0) {
@@ -107,27 +108,25 @@ function detail() {
       n ? `<div class="row">${phrases[i][0]}<b>${n}</b></div>` : "",
     )
     .join("");
-  const records = s.notes.filter((n) => n.date.slice(0, 10) === k);
+  const listNames = d?.habitNames || s.habits;
   return `<div class="flex between"><h2>${selectedDay === 0 ? "Bugun" : dateLabel(k)}</h2>${selectedDay !== 0 ? B("Bugunga qaytish", "openHistory()", "link") : I("book-open")}</div>
 <label>Sanani tanlang<input type="date" value="${k}" max="${today}" onchange="jumpTo(this.value)"></label>
 ${
-  !d && !records.length
+  !d
     ? "<p>Bu sana uchun yozuv yo‘q.</p>"
     : `
-<div class="summaryTiles">${["Namoz", "Zikr", "Odat", "Qazo o‘qildi"].map((l, i) => `<div><small>${l}</small><strong>${a[i]}${i === 0 || i === 2 ? " / 7" : ""}</strong></div>`).join("")}</div>
+<div class="summaryTiles">${["Namoz", "Zikr", "Odat", "Qazo o‘qildi"].map((l, i) => `<div><small>${l}</small><strong>${a[i]}${i === 0 ? " / 7" : i === 2 ? " / " + Object.keys(listNames).length : ""}</strong></div>`).join("")}</div>
 <h3>Tasbeh · ${d?.rounds || 0} davra</h3>${list || "<p>Bu sanada alohida zikrlar qayd etilmagan.</p>"}
 ${d?.oldRounds ? `<p>Eski versiyadagi ${d.oldRounds} davra uchun bosishlar soni noma’lum.</p>` : ""}
 <details><summary>Namoz va o‘qilgan qazolar</summary>${ids.map((id, i) => `<div class="row">${names[i]}<b>${{ done: "O‘qildi", miss: "Yo‘q", qazo: "Qazo" }[d?.prayers[id]] || "—"}${d?.paid[i] ? " · " + d.paid[i] + " qazo o‘qildi" : ""}</b></div>`).join("")}</details>
-<details><summary>Odatlar va uyqu</summary>${Object.entries(habits)
+<details><summary>Odatlar va uyqu</summary>${Object.entries(listNames)
         .map(
           ([id, l]) =>
-            `<div class="row">${l}${d?.habits[id] ? I("check") : "—"}</div>`,
+            `<div class="row">${esc(l)}${d?.habits[id] ? I("check") : "—"}</div>`,
         )
         .join(
           "",
-        )}<p>Tungi uyqu · ${d?.sleep.night ?? "—"} soat<br>Kunduzgi uyqu · ${d?.sleep.nap ?? "—"} daqiqa</p></details>
-${d?.reflection ? `<h3>Kun xulosasi</h3><article>${esc(d.reflection)}</article>` : ""}
-${records.map((n) => `<article><small>${esc(n.cat)}</small><br>${esc(n.text)}</article>`).join("")}`
+        )}<p>Tungi uyqu · ${d?.sleep.night ?? "—"} soat<br>Kunduzgi uyqu · ${d?.sleep.nap ?? "—"} daqiqa</p></details>`
 }`;
 }
 function historyPage() {

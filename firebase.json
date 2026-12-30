@@ -1,0 +1,4 @@
+{
+  "functions": { "source": "server", "ignore": ["node_modules", "test.cjs", "*.log", ".secret.local"] },
+  "firestore": { "rules": "firestore.rules" }
+}

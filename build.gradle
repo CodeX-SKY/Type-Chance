@@ -3,12 +3,18 @@ plugins { id 'com.android.application' version '8.9.2' }
 android {
     namespace 'uz.codexsky.typechance'
     compileSdk 35
+    buildFeatures { buildConfig true }
     defaultConfig {
+        def reportUrl = providers.gradleProperty('TYPE_REPORT_URL').orElse('').get()
+        def firebaseKey = providers.gradleProperty('TYPE_FIREBASE_KEY').orElse('').get()
+        if (!(reportUrl ==~ /[a-zA-Z0-9_.:\/-]*/) || !(firebaseKey ==~ /[a-zA-Z0-9_-]*/)) throw new GradleException("Invalid reporting configuration")
+        buildConfigField 'String', 'REPORT_URL', '"' + reportUrl + '"'
+        buildConfigField 'String', 'FIREBASE_KEY', '"' + firebaseKey + '"'
         applicationId 'uz.codexsky.typechance'
         minSdk 26
         targetSdk 35
-        versionCode 4
-        versionName '1.2.1-beta.3'
+        versionCode 7
+        versionName '1.3.1'
     }
     sourceSets {
         main {

@@ -86,18 +86,31 @@ class DriveFiles {
     String download(String id)throws Exception{
         if(!id.matches("[a-zA-Z0-9_-]+"))throw new IOException();
         JSONObject data=new JSONObject(request("GET",FILES+"/"+id+"?alt=media",null,null));
-        if(data.getInt("schema")!=1)throw new IOException();
+        int schema=data.getInt("schema");
+        if(schema!=1&&schema!=2)throw new IOException();
         JSONObject state=data.getJSONObject("state");
         state.getJSONObject("days");state.getJSONObject("qazo");state.getJSONArray("notes");state.getJSONObject("tasbeh");
         return state.toString();
     }
+    String uploadDay(String rows)throws Exception{
+        JSONObject meta=new JSONObject().put("name","journal-"+UUID.randomUUID()+".json")
+            .put("parents",new JSONArray().put("appDataFolder"));
+        return multipart(meta,new JSONObject().put("journal",new JSONArray(rows)).toString());
+    }
+    String downloadDay(String id)throws Exception{
+        if(!id.matches("[a-zA-Z0-9_-]+"))throw new IOException();
+        return new JSONObject(request("GET",FILES+"/"+id+"?alt=media",null,null)).getJSONArray("journal").toString();
+    }
     String publish(Versions versions,String data)throws Exception{
-        String boundary="type"+UUID.randomUUID().toString();
-        JSONObject props=new JSONObject().put("format","1");
+        JSONObject props=new JSONObject().put("format","2");
         int i=0;
         for(String parent:versions.heads())props.put("parent"+i++,parent);
         JSONObject meta=new JSONObject().put("name",NAME).put("parents",new JSONArray().put("appDataFolder")).put("appProperties",props);
-        String payload=new JSONObject().put("schema",1).put("state",new JSONObject(data)).toString();
+        String payload=new JSONObject().put("schema",2).put("state",new JSONObject(data)).toString();
+        return multipart(meta,payload);
+    }
+    private String multipart(JSONObject meta,String payload)throws Exception{
+        String boundary="type"+UUID.randomUUID();
         if(payload.getBytes(StandardCharsets.UTF_8).length>LIMIT)throw new IOException();
         String part="--"+boundary+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n";
         String body=part+meta+"\r\n"+part+payload+"\r\n--"+boundary+"--\r\n";

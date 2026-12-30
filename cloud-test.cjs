@@ -22,7 +22,7 @@ await p.addInitScript(()=>{
 await p.goto(require('url').pathToFileURL(process.cwd()+'/type_chance.html').href)
 await p.tap('.avatar')
 await p.waitForTimeout(950)
-await p.screenshot({path:'preview/google.png'})
+await p.screenshot({path:'.build/google.png'})
 await p.getByText('Google orqali kirish').tap()
 await p.getByText('Hozir sinxronlash').tap()
 assert(await p.evaluate(()=>window.checked))

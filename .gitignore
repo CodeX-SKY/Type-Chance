@@ -12,3 +12,8 @@ build/
 local.properties
 google-services.json
 *client_secret*.json
+server/node_modules/
+server/.env*
+server/.secret.local
+.firebase/
+firebase-debug*.log
