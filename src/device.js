@@ -35,6 +35,14 @@ function refreshReminders() {
   const tag = JSON.stringify([today, s.gps, s.city]);
   if (tag === scheduleKey) return;
   scheduleKey = tag;
+  if (native.ios) {
+    const days = Array.from({ length: 30 }, (_, n) => {
+      const t = times(n);
+      return [date(n), t[0], t[4]];
+    });
+    native.schedule(days);
+    return;
+  }
   const schedule = {};
   // Build a rolling month/day table in short batches without blocking the first frame.
   let n = 0;

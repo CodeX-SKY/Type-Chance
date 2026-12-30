@@ -1,0 +1,91 @@
+name: Deeds iOS
+on:
+  push:
+    branches: [ios-deeds]
+  workflow_dispatch:
+    inputs:
+      export:
+        type: choice
+        description: IPA export
+        default: unsigned
+        options: [unsigned, debugging, release-testing, app-store-connect]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check project and shared resources
+        run: |
+          xcodebuild -version
+          plutil -lint ios/Deeds.xcodeproj/project.pbxproj ios/Deeds/Info.plist ios/Deeds/PrivacyInfo.xcprivacy
+          python3 pack.py --output "$RUNNER_TEMP/shared.html"
+          cmp "$RUNNER_TEMP/shared.html" type_chance.html
+          node --check ios/Deeds/Bridge.js
+      - name: Build unsigned device app
+        run: |
+          xcodebuild -quiet -project ios/Deeds.xcodeproj -scheme Deeds -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build/device CODE_SIGNING_ALLOWED=NO build
+          mkdir -p build/Payload
+          cp -R build/device/Build/Products/Release-iphoneos/Deeds.app build/Payload/
+          cmp "$RUNNER_TEMP/shared.html" build/Payload/Deeds.app/type_chance.html
+          cd build && ditto -c -k --keepParent Payload Deeds-unsigned.ipa
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Deeds-unsigned-device
+          path: build/Deeds-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 5
+      - name: Simulator build and XCTest
+        run: |
+          udid=$(xcrun simctl list -j devices available | python3 ios/simulator.py)
+          xcrun simctl boot "$udid"
+          xcodebuild -quiet -project ios/Deeds.xcodeproj -scheme Deeds -configuration Debug \
+            -destination "platform=iOS Simulator,id=$udid" -derivedDataPath build/sim \
+            -parallel-testing-enabled NO -resultBundlePath build/Results.xcresult test
+          ditto -c -k --keepParent build/sim/Build/Products/Debug-iphonesimulator/Deeds.app build/Deeds-simulator.zip
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: Deeds-simulator-and-tests
+          path: |
+            build/Results.xcresult
+            build/Deeds-simulator.zip
+          retention-days: 5
+
+  sign:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && inputs.export != 'unsigned' && github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 20
+    environment: ios-signing
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Archive and export locally
+        env:
+          METHOD: ${{ inputs.export }}
+          CERT: ${{ secrets.IOS_P12_BASE64 }}
+          PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
+          PROFILE: ${{ secrets.IOS_PROFILE_BASE64 }}
+          TEAM: ${{ secrets.IOS_TEAM_ID }}
+          BUNDLE: ${{ vars.IOS_BUNDLE_ID }}
+          GOOGLE: ${{ vars.IOS_GOOGLE_CLIENT_ID }}
+          STORE: ${{ vars.IOS_APP_STORE_ID }}
+          REPORT: ${{ vars.IOS_REPORT_URL }}
+          FIREBASE: ${{ secrets.IOS_FIREBASE_KEY }}
+          ARCHIVE_PASSWORD: ${{ secrets.IOS_ARTIFACT_PASSWORD }}
+        run: bash ios/sign.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Deeds-signed-encrypted
+          path: build/Deeds.7z
+          if-no-files-found: error
+          retention-days: 2

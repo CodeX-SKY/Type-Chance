@@ -1175,6 +1175,23 @@ header .avatar:after {
     font-size: 13px;
   }
 }/* Daylight and night palettes share the same surface hierarchy. */
+/* WKWebView is pinned to the keyboard. The existing top and bottom insets
+   handle portrait, while landscape needs room for the sensor housing. */
+html.ios body {
+  padding-left: max(clamp(14px, 4vw, 38px), env(safe-area-inset-left));
+  padding-right: max(clamp(14px, 4vw, 38px), env(safe-area-inset-right));
+  min-height: 100dvh;
+}
+html.ios :is(input, textarea, select) { font-size: max(16px, 1rem); }
+html.ios :is(button, a) { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+html.ios button { -webkit-user-select: none; -webkit-touch-callout: none; }
+html.ios dialog#dlg {
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+html.ios body:has(:is(input,textarea):focus) nav { display: none; }
+html.ios nav { max-width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right) - 16px); }
 :root {
   --bg: #edf3f5;
   --paper: #fff;
@@ -2903,7 +2920,7 @@ function tap() {
  ${B("Google ruxsatini yangilash", "native.signIn()", "row")}
  ${B("Hisobni uzish", "disconnectCloud()", "row danger")}`
      : `<p>Avtomatik zaxira va tiklash</p>
- ${B("Google orqali kirish", "native.signIn()", "primary stretch")}
+ ${native.driveReady?.() === false ? "" : B("Google orqali kirish", "native.signIn()", "primary stretch")}
  <p role="status">${esc(c.message)}</p>`
  }
  </section>`;
@@ -3523,6 +3540,14 @@ function refreshReminders() {
   const tag = JSON.stringify([today, s.gps, s.city]);
   if (tag === scheduleKey) return;
   scheduleKey = tag;
+  if (native.ios) {
+    const days = Array.from({ length: 30 }, (_, n) => {
+      const t = times(n);
+      return [date(n), t[0], t[4]];
+    });
+    native.schedule(days);
+    return;
+  }
   const schedule = {};
   // Build a rolling month/day table in short batches without blocking the first frame.
   let n = 0;
@@ -3598,7 +3623,7 @@ function adminResult(ticket, result) {
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;");
-const native = window.TypeAndroid,
+const native = window.DeedsIOS || window.TypeAndroid,
   legacy = "namoz_codex_ai_v3_ios",
   key = "type.chance.1";
 const names = ["Bomdod", "Peshin", "Asr", "Shom", "Xufton", "Vitr", "Tahajjud"],
@@ -4004,7 +4029,7 @@ ${B("Shaxsiy tahlil va tarix" + I("chevron-right"), "openHistory()", "row")}`,
           "Qo‘lda parolli zaxira",
           `<p>${native ? "Tiklash uchun parolni saqlang." : "Brauzer xotirasi shifrlanmagan."}</p>
 <div class="backupActions">
-${native ? B(I("upload") + " Google Drive’ga yuklash", "backup(true)", "primary stretch") : ""}
+${native ? B(I("upload") + (native.ios ? " Ulashish / Drive" : " Google Drive’ga yuklash"), "backup(true)", "primary stretch") : ""}
 ${B(I("download") + " Zaxira olish", "backup()", "stretch")}
 ${B(I("upload") + " Fayldan tiklash", "restore()", "stretch")}</div><input hidden style="display:none" type="file" id="file" onchange="readBackup(this.files[0])">
 ${B("Ma’lumotlarni o‘chirish", "clearData()", "row danger")}`,
@@ -4012,14 +4037,15 @@ ${B("Ma’lumotlarni o‘chirish", "clearData()", "row danger")}`,
     ) +
     col(
       card(
-        "APK versiyasi",
+        native?.ios ? "iOS versiyasi" : "APK versiyasi",
         `<div class="row">Deeds <button id="version" onclick="versionTap()">1.3.1</button></div>
+${native?.ios ? native.versionActions() : `
 <div class="backupActions">
 ${native?.checkUpdate ? B("Yangi APK’ni tekshirish", "checkRelease()", "stretch primary") : ""}
 <p id="releaseStatus" role="status"></p>
 <a class="active" href="${developer}/${repo}/releases/latest">${native ? "GitHub Releases ↗" : "Yangi APK’ni tekshirish ↗"}</a>
 ${native?.inspectFile ? B(I("shield-check") + " APK imzosini tekshirish", "native.inspectFile()", "stretch") : ""}
-</div>`,
+</div>`}`,
       ) +
         card(
           "Ilova haqida",
@@ -4317,6 +4343,7 @@ function theme() {
     s.mode === 2 || (!s.mode && system.matches),
   );
   document.documentElement.style.fontSize = [14, 16, 18, 20][s.size] + "px";
+  native?.appearance?.(document.documentElement.classList.contains("dark"));
 }
 system.addEventListener("change", theme);
 function header() {

@@ -17,3 +17,14 @@ server/.env*
 server/.secret.local
 .firebase/
 firebase-debug*.log
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+*.ipa
+*.xcarchive/
+*.xcresult/
+xcuserdata/
+DerivedData/
+ios/Local.xcconfig
+ios/Deeds/GoogleService-Info.plist

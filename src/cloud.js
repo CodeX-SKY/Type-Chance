@@ -12,7 +12,7 @@ function cloudCard() {
  ${B("Google ruxsatini yangilash", "native.signIn()", "row")}
  ${B("Hisobni uzish", "disconnectCloud()", "row danger")}`
      : `<p>Avtomatik zaxira va tiklash</p>
- ${B("Google orqali kirish", "native.signIn()", "primary stretch")}
+ ${native.driveReady?.() === false ? "" : B("Google orqali kirish", "native.signIn()", "primary stretch")}
  <p role="status">${esc(c.message)}</p>`
  }
  </section>`;

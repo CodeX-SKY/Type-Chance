@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id),
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;");
-const native = window.TypeAndroid,
+const native = window.DeedsIOS || window.TypeAndroid,
   legacy = "namoz_codex_ai_v3_ios",
   key = "type.chance.1";
 const names = ["Bomdod", "Peshin", "Asr", "Shom", "Xufton", "Vitr", "Tahajjud"],
@@ -393,7 +393,7 @@ ${B("Shaxsiy tahlil va tarix" + I("chevron-right"), "openHistory()", "row")}`,
           "Qo‘lda parolli zaxira",
           `<p>${native ? "Tiklash uchun parolni saqlang." : "Brauzer xotirasi shifrlanmagan."}</p>
 <div class="backupActions">
-${native ? B(I("upload") + " Google Drive’ga yuklash", "backup(true)", "primary stretch") : ""}
+${native ? B(I("upload") + (native.ios ? " Ulashish / Drive" : " Google Drive’ga yuklash"), "backup(true)", "primary stretch") : ""}
 ${B(I("download") + " Zaxira olish", "backup()", "stretch")}
 ${B(I("upload") + " Fayldan tiklash", "restore()", "stretch")}</div><input hidden style="display:none" type="file" id="file" onchange="readBackup(this.files[0])">
 ${B("Ma’lumotlarni o‘chirish", "clearData()", "row danger")}`,
@@ -401,14 +401,15 @@ ${B("Ma’lumotlarni o‘chirish", "clearData()", "row danger")}`,
     ) +
     col(
       card(
-        "APK versiyasi",
+        native?.ios ? "iOS versiyasi" : "APK versiyasi",
         `<div class="row">Deeds <button id="version" onclick="versionTap()">1.3.1</button></div>
+${native?.ios ? native.versionActions() : `
 <div class="backupActions">
 ${native?.checkUpdate ? B("Yangi APK’ni tekshirish", "checkRelease()", "stretch primary") : ""}
 <p id="releaseStatus" role="status"></p>
 <a class="active" href="${developer}/${repo}/releases/latest">${native ? "GitHub Releases ↗" : "Yangi APK’ni tekshirish ↗"}</a>
 ${native?.inspectFile ? B(I("shield-check") + " APK imzosini tekshirish", "native.inspectFile()", "stretch") : ""}
-</div>`,
+</div>`}`,
       ) +
         card(
           "Ilova haqida",
@@ -454,6 +455,7 @@ function theme() {
     s.mode === 2 || (!s.mode && system.matches),
   );
   document.documentElement.style.fontSize = [14, 16, 18, 20][s.size] + "px";
+  native?.appearance?.(document.documentElement.classList.contains("dark"));
 }
 system.addEventListener("change", theme);
 function header() {

@@ -1,0 +1,360 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		AAAAAAAAAAAAAAAAAAAAAAA4 = {
+			isa = PBXFileReference;
+			path = App.swift;
+			lastKnownFileType = sourcecode.swift;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA5 = {
+			isa = PBXFileReference;
+			path = Network.swift;
+			lastKnownFileType = sourcecode.swift;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA6 = {
+			isa = PBXFileReference;
+			path = Reminders.swift;
+			lastKnownFileType = sourcecode.swift;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA7 = {
+			isa = PBXFileReference;
+			path = Reports.swift;
+			lastKnownFileType = sourcecode.swift;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA8 = {
+			isa = PBXFileReference;
+			path = Vault.swift;
+			lastKnownFileType = sourcecode.swift;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA9 = {
+			isa = PBXFileReference;
+			path = Assets.xcassets;
+			lastKnownFileType = folder.assetcatalog;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAA = {
+			isa = PBXFileReference;
+			path = LaunchScreen.storyboard;
+			lastKnownFileType = file.storyboard;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAB = {
+			isa = PBXFileReference;
+			path = Bridge.js;
+			lastKnownFileType = sourcecode.javascript;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAC = {
+			isa = PBXFileReference;
+			path = PrivacyInfo.xcprivacy;
+			lastKnownFileType = text.xml;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAD = {
+			isa = PBXFileReference;
+			path = DeedsTests.swift;
+			lastKnownFileType = sourcecode.swift;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAE = {
+			isa = PBXFileReference;
+			path = Deeds.app;
+			lastKnownFileType = wrapper.application;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AAAAAAAAAAAAAAAAAAAAAAAF = {
+			isa = PBXFileReference;
+			path = DeedsTests.xctest;
+			lastKnownFileType = wrapper.cfbundle;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA10 = {
+			isa = PBXGroup;
+			children = (AAAAAAAAAAAAAAAAAAAAAAAE, AAAAAAAAAAAAAAAAAAAAAAAF, );
+			sourceTree = "<group>";
+			name = Products;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA11 = {
+			isa = PBXFileReference;
+			path = Info.plist;
+			lastKnownFileType = text.plist.xml;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAA12 = {
+			isa = PBXGroup;
+			children = (AAAAAAAAAAAAAAAAAAAAAAA4, AAAAAAAAAAAAAAAAAAAAAAA5, AAAAAAAAAAAAAAAAAAAAAAA6, AAAAAAAAAAAAAAAAAAAAAAA7, AAAAAAAAAAAAAAAAAAAAAAA8, AAAAAAAAAAAAAAAAAAAAAAA9, AAAAAAAAAAAAAAAAAAAAAAAA, AAAAAAAAAAAAAAAAAAAAAAAB, AAAAAAAAAAAAAAAAAAAAAAAC, AAAAAAAAAAAAAAAAAAAAAA11, );
+			path = Deeds;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAA13 = {
+			isa = PBXGroup;
+			children = (AAAAAAAAAAAAAAAAAAAAAAAD, );
+			path = DeedsTests;
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAA14 = {
+			isa = PBXGroup;
+			children = (AAAAAAAAAAAAAAAAAAAAAA12, AAAAAAAAAAAAAAAAAAAAAA13, AAAAAAAAAAAAAAAAAAAAAA10, );
+			sourceTree = "<group>";
+		};
+		AAAAAAAAAAAAAAAAAAAAAA15 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_COMPILATION_MODE = singlefile;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				DEEDS_BUNDLE_ID = uz.codexsky.deeds;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ENABLE_TESTABILITY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA16 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				DEEDS_BUNDLE_ID = uz.codexsky.deeds;
+				SUPPORTS_MACCATALYST = NO;
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA17 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA15, AAAAAAAAAAAAAAAAAAAAAA16, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA1 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					AAAAAAAAAAAAAAAAAAAAAAA2 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					AAAAAAAAAAAAAAAAAAAAAAA3 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = AAAAAAAAAAAAAAAAAAAAAAA2;
+					};
+				};
+			};
+			buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA17;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = uz;
+			hasScannedForEncodings = 0;
+			knownRegions = (uz, en, Base, );
+			mainGroup = AAAAAAAAAAAAAAAAAAAAAA14;
+			productRefGroup = AAAAAAAAAAAAAAAAAAAAAA10;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (AAAAAAAAAAAAAAAAAAAAAAA2, AAAAAAAAAAAAAAAAAAAAAAA3, );
+		};
+		AAAAAAAAAAAAAAAAAAAAAA18 = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			name = "Pack shared offline UI";
+			alwaysOutOfDate = 1;
+			inputPaths = ();
+			outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/type_chance.html", );
+			shellPath = "/bin/bash";
+			shellScript = "set -eu\ncd \"$SRCROOT/..\"\n/usr/bin/python3 pack.py --output \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/type_chance.html\"\n";
+		};
+		AAAAAAAAAAAAAAAAAAAAAA19 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEEDS_BUNDLE_ID)";
+				INFOPLIST_FILE = "Deeds/Info.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.3.1;
+				DEEDS_GOOGLE_SCHEME = uz.codexsky.deeds.disabled;
+				OTHER_LDFLAGS = ("$(inherited)", "-lsqlite3", );
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA1A = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEEDS_BUNDLE_ID)";
+				INFOPLIST_FILE = "Deeds/Info.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 1;
+				MARKETING_VERSION = 1.3.1;
+				DEEDS_GOOGLE_SCHEME = uz.codexsky.deeds.disabled;
+				OTHER_LDFLAGS = ("$(inherited)", "-lsqlite3", );
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA1B = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA19, AAAAAAAAAAAAAAAAAAAAAA1A, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA1C = {
+			isa = PBXBuildFile;
+			fileRef = AAAAAAAAAAAAAAAAAAAAAAA4;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA1D = {
+			isa = PBXBuildFile;
+			fileRef = AAAAAAAAAAAAAAAAAAAAAAA5;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA1E = {
+			isa = PBXBuildFile;
+			fileRef = AAAAAAAAAAAAAAAAAAAAAAA6;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA1F = {
+			isa = PBXBuildFile;
+			fileRef = AAAAAAAAAAAAAAAAAAAAAAA7;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA20 = {
+			isa = PBXBuildFile;
+			fileRef = AAAAAAAAAAAAAAAAAAAAAAA8;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA21 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (AAAAAAAAAAAAAAAAAAAAAA1C, AAAAAAAAAAAAAAAAAAAAAA1D, AAAAAAAAAAAAAAAAAAAAAA1E, AAAAAAAAAAAAAAAAAAAAAA1F, AAAAAAAAAAAAAAAAAAAAAA20, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA22 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA23 = {
+			isa = PBXBuildFile;
+			fileRef = AAAAAAAAAAAAAAAAAAAAAAA9;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA24 = {
+			isa = PBXBuildFile;
+			fileRef = AAAAAAAAAAAAAAAAAAAAAAAA;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA25 = {
+			isa = PBXBuildFile;
+			fileRef = AAAAAAAAAAAAAAAAAAAAAAAB;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA26 = {
+			isa = PBXBuildFile;
+			fileRef = AAAAAAAAAAAAAAAAAAAAAAAC;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA27 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (AAAAAAAAAAAAAAAAAAAAAA23, AAAAAAAAAAAAAAAAAAAAAA24, AAAAAAAAAAAAAAAAAAAAAA25, AAAAAAAAAAAAAAAAAAAAAA26, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA2 = {
+			isa = PBXNativeTarget;
+			name = Deeds;
+			productName = Deeds;
+			productReference = AAAAAAAAAAAAAAAAAAAAAAAE;
+			productType = "com.apple.product-type.application";
+			buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA1B;
+			buildPhases = (AAAAAAAAAAAAAAAAAAAAAA21, AAAAAAAAAAAAAAAAAAAAAA22, AAAAAAAAAAAAAAAAAAAAAA27, AAAAAAAAAAAAAAAAAAAAAA18, );
+			buildRules = ();
+			dependencies = ();
+		};
+		AAAAAAAAAAAAAAAAAAAAAA28 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AAAAAAAAAAAAAAAAAAAAAAA1;
+			proxyType = 1;
+			remoteGlobalIDString = AAAAAAAAAAAAAAAAAAAAAAA2;
+			remoteInfo = Deeds;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA29 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEEDS_BUNDLE_ID).tests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Deeds.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Deeds";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA2A = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEEDS_BUNDLE_ID).tests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Deeds.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Deeds";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+		};
+		AAAAAAAAAAAAAAAAAAAAAA2B = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AAAAAAAAAAAAAAAAAAAAAA29, AAAAAAAAAAAAAAAAAAAAAA2A, );
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA2C = {
+			isa = PBXBuildFile;
+			fileRef = AAAAAAAAAAAAAAAAAAAAAAAD;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA2D = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (AAAAAAAAAAAAAAAAAAAAAA2C, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA2E = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAAAAAAAAAAAAAAAAAAAAA2F = {
+			isa = PBXTargetDependency;
+			target = AAAAAAAAAAAAAAAAAAAAAAA2;
+			targetProxy = AAAAAAAAAAAAAAAAAAAAAA28;
+		};
+		AAAAAAAAAAAAAAAAAAAAAAA3 = {
+			isa = PBXNativeTarget;
+			name = DeedsTests;
+			productName = DeedsTests;
+			productReference = AAAAAAAAAAAAAAAAAAAAAAAF;
+			productType = "com.apple.product-type.bundle.unit-test";
+			buildConfigurationList = AAAAAAAAAAAAAAAAAAAAAA2B;
+			buildPhases = (AAAAAAAAAAAAAAAAAAAAAA2D, AAAAAAAAAAAAAAAAAAAAAA2E, );
+			buildRules = ();
+			dependencies = (AAAAAAAAAAAAAAAAAAAAAA2F, );
+		};
+	};
+	rootObject = AAAAAAAAAAAAAAAAAAAAAAA1;
+}
