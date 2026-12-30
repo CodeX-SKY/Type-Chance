@@ -4,6 +4,11 @@ on:
     branches: [ios-deeds]
   workflow_dispatch:
     inputs:
+      mac:
+        type: choice
+        description: Standard macOS host for simulator and unsigned build
+        default: macos-26
+        options: [macos-26, macos-26-intel]
       export:
         type: choice
         description: IPA export
@@ -15,7 +20,7 @@ permissions:
 
 jobs:
   verify:
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac == 'macos-26' && 'macos-26' || 'macos-26-intel' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
