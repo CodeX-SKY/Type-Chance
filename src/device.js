@@ -91,6 +91,9 @@ function versionTap() {
   versionTime = now;
   if (++versionClicks < 6) return;
   versionClicks = 0;
+  adminPanel();
+}
+function adminPanel() {
   adminTicket++;
   modal(`<form onsubmit="event.preventDefault();adminLogin()"><h3>Admin</h3>
     <input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN" placeholder="PIN" required pattern="[0-9]{6,12}">

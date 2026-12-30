@@ -16,7 +16,7 @@ BUNDLE=${BUNDLE:-uz.codexsky.deeds}
 [[ -z "$REPORT" || "$REPORT" =~ ^https://[a-zA-Z0-9.-]+/reports$ ]]
 [[ -z "$FIREBASE" || "$FIREBASE" =~ ^[a-zA-Z0-9_-]{12,}$ ]]
 [[ -z "$REPORT" && -z "$FIREBASE" || -n "$REPORT" && -n "$FIREBASE" ]]
-command -v 7zz >/dev/null
+zipper=$(command -v 7zz || command -v 7z)
 tmp=$(mktemp -d "$RUNNER_TEMP/deeds.XXXXXXXX")
 chain="$tmp/ci.keychain-db"
 pass=$(openssl rand -hex 32)
@@ -69,5 +69,5 @@ xcodebuild -quiet -project ios/Deeds.xcodeproj -scheme Deeds -configuration Rele
   DEEDS_FIREBASE_KEY="$FIREBASE" DEEDS_REPORT_URL="$REPORT" archive
 xcodebuild -exportArchive -archivePath "$tmp/Deeds.xcarchive" -exportOptionsPlist "$tmp/export.plist" -exportPath "$tmp/out"
 # A public repository's artifact must not expose the profile or device IDs.
-7zz a -mhe=on -p"$ARCHIVE_PASSWORD" build/Deeds.7z "$tmp"/out/*.ipa >/dev/null
-7zz t -p"$ARCHIVE_PASSWORD" build/Deeds.7z >/dev/null
+"$zipper" a -mhe=on -p"$ARCHIVE_PASSWORD" build/Deeds.7z "$tmp"/out/*.ipa >/dev/null
+"$zipper" t -p"$ARCHIVE_PASSWORD" build/Deeds.7z >/dev/null

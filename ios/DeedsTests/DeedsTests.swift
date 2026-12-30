@@ -9,7 +9,7 @@ final class DeedsTests: XCTestCase {
         let key = SymmetricKey(size: .bits256)
         func unlock(create: Bool) throws -> SymmetricKey { key }
     }
-    @MainActor func testEncryptedArchiveRollbackAndWrongKey() throws {
+    @MainActor func testEncryptedArchiveRollbackAndWrongKey() async throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: url) }
         let key = Key()
@@ -24,7 +24,7 @@ final class DeedsTests: XCTestCase {
         XCTAssertNil(try Data(contentsOf: url).range(of: Data("Shaxsiy qayd".utf8)))
     }
 
-    @MainActor func testScheduleAndDrive() throws {
+    @MainActor func testScheduleAndDrive() async throws {
         let start = ISO8601DateFormatter().date(from: "2026-01-01T00:00:00Z")!
         let plan = try Reminders.plan([["2026-01-01","04:30","20:45"]], now: start)
         XCTAssertEqual(plan.count, 2)

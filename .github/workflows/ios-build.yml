@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   verify:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
@@ -23,7 +23,10 @@ jobs:
           persist-credentials: false
       - name: Check project and shared resources
         run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
           xcodebuild -version
+          bash -n ios/sign.sh
+          command -v 7zz || command -v 7z
           plutil -lint ios/Deeds.xcodeproj/project.pbxproj ios/Deeds/Info.plist ios/Deeds/PrivacyInfo.xcprivacy
           python3 pack.py --output "$RUNNER_TEMP/shared.html"
           cmp "$RUNNER_TEMP/shared.html" type_chance.html
